@@ -1,0 +1,37 @@
+/* Shared customer-facing UX polish. Colours still come from each design's own variables. */
+:is(.custom-design,.customer-app){--tap:48px;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+
+/* readable column on desktop, full-bleed on phones */
+:is(.custom-design,.customer-app) :is(.narrow-content,.checkout-card,.receipt){width:100%;max-width:680px;margin-inline:auto}
+
+/* touch targets + iOS no-zoom inputs */
+:is(.custom-design,.customer-app) :is(button,select,summary){min-height:var(--tap)}
+:is(.custom-design,.customer-app) :is(input,select,textarea){font-size:16px;min-height:var(--tap);border-radius:12px;width:100%}
+:is(.custom-design,.customer-app) input[type=checkbox],:is(.custom-design,.customer-app) input[type=radio]{width:22px;height:22px;min-height:0;flex:none}
+:is(.custom-design,.customer-app) .check-row{display:flex;align-items:center;gap:12px;min-height:var(--tap)}
+:is(.custom-design,.customer-app) button:active:not(:disabled){transform:scale(.98)}
+:is(.custom-design,.customer-app) button{transition:transform .08s,filter .15s,opacity .15s}
+
+/* cards: consistent rhythm instead of stacked bare rows */
+:is(.custom-design,.customer-app) :is(.checkout-card,.receipt){display:grid;gap:14px;padding:clamp(16px,4vw,28px);border:1px solid var(--border,rgba(0,0,0,.1));border-radius:20px;background:var(--paper,#fff);box-shadow:0 8px 30px -12px rgba(0,0,0,.18)}
+:is(.custom-design,.customer-app) .cart-line{padding:10px 0;border-bottom:1px dashed var(--border,rgba(0,0,0,.12));align-items:flex-start}
+:is(.custom-design,.customer-app) .total-row{padding-top:12px;border-top:2px solid currentColor;align-items:baseline}
+:is(.custom-design,.customer-app) .total-row h3{font-size:1.6rem;font-variant-numeric:tabular-nums}
+:is(.custom-design,.customer-app) .row b,:is(.custom-design,.customer-app) .total-row h3{font-variant-numeric:tabular-nums}
+
+/* clear "what happens next" status block (use <div class="bill-status paid|due">) */
+:is(.custom-design,.customer-app) .bill-status{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;font-weight:600}
+:is(.custom-design,.customer-app) .bill-status.due{background:#fef3c7;color:#92400e}
+:is(.custom-design,.customer-app) .bill-status.paid{background:#d1fae5;color:#065f46}
+:is(.custom-design,.customer-app) .bill-status small{display:block;font-weight:400;opacity:.85}
+
+/* keep primary action reachable on phones */
+@media (max-width:700px){
+ :is(.custom-design,.customer-app) .checkout-card>form>button.full,
+ :is(.custom-design,.customer-app) .receipt .row>button:first-child{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+ :is(.custom-design,.customer-app) .receipt .row{flex-direction:column;align-items:stretch}
+ :is(.custom-design,.customer-app) .receipt .row>button{width:100%}
+ :is(.custom-design,.customer-app) main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@media (min-width:1024px){:is(.custom-design,.customer-app) main{padding-inline:clamp(16px,3vw,40px)}}
+@media (prefers-reduced-motion:reduce){:is(.custom-design,.customer-app) *{animation:none!important;transition:none!important}}

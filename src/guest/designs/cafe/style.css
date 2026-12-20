@@ -1,0 +1,313 @@
+.cafe-app {
+  --cd-bg: #faf3e8;
+  --cd-paper: #fffdf8;
+  --cd-ink: #3f281e;
+  --cd-muted: #77584a;
+  --cd-border: #e3d3c3;
+  --cd-primary: #914527;
+  --cd-on: #fff;
+  --cd-round: 22px;
+  --cd-error: #a62e1c;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+.cafe-app .cafe-header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  padding: 14px max(20px, calc((100% - 1000px) / 2));
+  background: #faf3e8f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--cd-border);
+  backdrop-filter: blur(8px);
+}
+.cafe-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+.cafe-brand > svg {
+  color: var(--cd-primary);
+  flex-shrink: 0;
+}
+.cafe-brand strong {
+  display: block;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  line-height: 1.2;
+}
+.cafe-brand small {
+  display: block;
+  margin-top: 3px;
+}
+.cafe-app .cafe-basket {
+  border-radius: 50px;
+  background: var(--cd-paper);
+  color: var(--cd-primary);
+  border-color: var(--cd-border);
+  padding: 8px 12px;
+  flex-shrink: 0;
+}
+.cafe-basket span {
+  font-weight: 800;
+}
+.cafe-app .cafe-main {
+  max-width: 1040px;
+  margin: auto;
+  padding: 18px 20px 125px;
+}
+.cafe-app .cafe-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.cafe-app .cafe-tabs button {
+  background: transparent;
+  border: 1px solid var(--cd-border);
+  color: var(--cd-muted);
+  padding: 8px 17px;
+}
+.cafe-app .cafe-tabs button[aria-current] {
+  background: var(--cd-primary);
+  color: #fff;
+}
+.cafe-welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 28px 60px 28px 28px;
+  background: #efdbc5;
+  padding: clamp(20px, 5vw, 40px);
+  overflow: hidden;
+}
+.cafe-welcome h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.cafe-welcome p {
+  margin-top: 10px;
+  max-width: 340px;
+}
+.cafe-welcome-mark {
+  border: 1px solid #bd9074;
+  border-radius: 50%;
+  background: #f8ebd8;
+  color: var(--cd-primary);
+  padding: 22px;
+  flex-shrink: 0;
+  transform: rotate(-11deg);
+}
+.cafe-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 22px;
+}
+.cafe-categories {
+  display: flex;
+  overflow: auto;
+  gap: 8px;
+  margin: 16px 0 24px;
+  padding: 3px 0 5px;
+}
+.cafe-app .cafe-categories button {
+  background: var(--cd-paper);
+  color: var(--cd-ink);
+  border-color: var(--cd-border);
+  flex-shrink: 0;
+}
+.cafe-app .cafe-categories button[aria-pressed="true"] {
+  background: var(--cd-primary);
+  color: #fff;
+  border-color: var(--cd-primary);
+}
+.cafe-list-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cafe-list-title h2 {
+  font-size: 1.55rem;
+}
+.cafe-dishes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 13px;
+}
+.cafe-app article.cafe-dish {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  border-radius: 26px;
+  background: var(--cd-paper);
+  border: 1px solid var(--cd-border);
+  padding: 17px;
+}
+.cafe-dish h3 {
+  font-size: 1.1rem;
+  margin: 6px 0;
+}
+.cafe-dish p {
+  font-size: 0.84rem;
+  margin: 0 0 9px;
+}
+.cafe-dish b {
+  display: inline-block;
+  color: var(--cd-primary);
+}
+.cafe-dish .cd-quantity {
+  align-self: flex-end;
+}
+.cafe-float {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: #faf3e8f5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px max(18px, calc((100% - 1000px) / 2))
+    calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--cd-border);
+  backdrop-filter: blur(10px);
+}
+.cafe-service {
+  display: flex;
+  gap: 7px;
+}
+.cafe-app .cafe-service button {
+  padding: 9px 11px;
+}
+.cafe-app .cafe-review {
+  border-radius: 50px;
+  flex: 1;
+  max-width: 420px;
+  justify-content: space-between;
+  min-width: 0;
+}
+.cafe-cart,
+.cafe-panel {
+  max-width: 720px;
+  margin: 0 auto !important;
+}
+.cafe-app .cafe-back {
+  justify-self: start;
+}
+.cafe-app .cafe-basket-lines,
+.cafe-app .cafe-panel {
+  background: var(--cd-paper);
+  border: 1px solid var(--cd-border);
+  border-radius: 24px;
+  padding: clamp(14px, 3vw, 25px);
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+.cafe-basket-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--cd-border);
+  padding-bottom: 15px;
+}
+.cafe-basket-line:last-child {
+  border: 0;
+  padding: 0;
+}
+.cafe-basket-line .cd-quantity {
+  margin-top: 7px;
+}
+.cafe-basket-total,
+.cafe-bill-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.cafe-basket-total strong,
+.cafe-bill-summary strong {
+  font-size: 1.5rem;
+  color: var(--cd-primary);
+  display: block;
+}
+.cafe-bill-summary {
+  max-width: 720px;
+  width: 100%;
+  margin: auto;
+  background: #efdbc5;
+  padding: 20px;
+  border-radius: 24px;
+}
+.cafe-app .cafe-submit {
+  width: 100%;
+  min-height: 54px;
+  justify-content: center;
+  font-size: 1rem;
+}
+.cafe-receipt-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 650px) {
+  .cafe-app .cafe-main {
+    padding: 14px 13px 130px;
+  }
+  .cafe-app .cafe-header {
+    padding: 10px 13px;
+  }
+  .cafe-welcome {
+    gap: 8px;
+    padding: 20px 16px;
+    border-radius: 24px 40px 24px 24px;
+  }
+  .cafe-welcome-mark {
+    padding: 12px;
+  }
+  .cafe-welcome-mark svg {
+    width: 48px;
+    height: 48px;
+  }
+  .cafe-dishes {
+    grid-template-columns: 1fr;
+  }
+  .cafe-app article.cafe-dish {
+    flex-direction: row;
+    align-items: end;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 19px;
+  }
+  .cafe-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cafe-float {
+    flex-wrap: wrap;
+    padding: 8px 13px calc(8px + env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+  .cafe-float .cafe-service {
+    flex: 1;
+    justify-content: center;
+  }
+  .cafe-app .cafe-review {
+    max-width: none;
+    flex-basis: 100%;
+    min-height: 44px;
+  }
+  .cafe-bill-summary {
+    align-items: start;
+    flex-direction: column;
+  }
+}

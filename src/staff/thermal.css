@@ -1,0 +1,138 @@
+.tr-modal[open] {
+  width: min(430px, 96vw);
+  margin: auto;
+  border: none;
+  border-radius: 18px;
+  background: #eff4f1;
+  color: #163b30;
+  padding: 15px;
+  max-height: 94dvh;
+  box-sizing: border-box;
+}
+.tr-modal::backdrop {
+  background: #031912ac;
+}
+body:has(.tr-modal[open]) {
+  overflow: hidden;
+}
+.tr-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 440px;
+  margin: auto;
+}
+.tr-modal .tr-view {
+  max-height: 85dvh;
+}
+.tr-view .row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tr-view .grow {
+  flex: 1;
+}
+.tr-view button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  font-size: 14px;
+}
+.tr-scroll {
+  overflow: auto;
+  min-height: 0;
+  padding: 8px;
+  background: #e2eae5;
+}
+.tr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 20px;
+}
+.tr-grid label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.tr-grid fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.thermal {
+  width: 72mm;
+  max-width: 100%;
+  margin: 0 auto;
+  background: white;
+  color: black;
+  font: 10pt/1.35 monospace;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 2mm;
+}
+.thermal[data-paper="58"] {
+  width: 48mm;
+  font-size: 9pt;
+}
+.thermal.compact {
+  line-height: 1.18;
+}
+.thermal .tr-center {
+  text-align: center;
+}
+.thermal strong {
+  font-size: 1.3em;
+}
+.tr-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1mm;
+  break-inside: avoid;
+}
+.tr-row b {
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 60%;
+}
+.tr-item {
+  break-inside: avoid;
+}
+.tr-divider {
+  border-top: 1px dashed currentColor;
+  padding-top: 1.5mm;
+  margin-top: 1.5mm;
+}
+.tr-total {
+  font-weight: bold;
+  font-size: 1.12em;
+}
+.tr-paper {
+  display: none;
+}
+@media print {
+  body:has(> .tr-paper) > :not(.tr-paper) {
+    display: none !important;
+  }
+  body:has(> .tr-paper),
+  html:has(.tr-paper) {
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    background: white !important;
+  }
+  body > .tr-paper {
+    display: block !important;
+  }
+  .tr-modal::backdrop {
+    background: transparent;
+  }
+  .thermal {
+    margin: 0;
+    padding: 1mm 0;
+  }
+}

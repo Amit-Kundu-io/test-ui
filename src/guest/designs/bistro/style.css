@@ -1,0 +1,495 @@
+/* Completely scoped to the Bistro module. No selectors change other layouts. */
+.bistro-app {
+  --cd-bg: #f5f4ee;
+  --cd-paper: #fffefa;
+  --cd-ink: #26352a;
+  --cd-muted: #626c60;
+  --cd-primary: #285841;
+  --cd-on: #ffffff;
+  --cd-border: #dedfd3;
+  --cd-round: 9px;
+  --cd-error: #a12724;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.bistro-app .bistro-header {
+  background: #fffefa;
+  border-bottom: 1px solid var(--cd-border);
+}
+.bistro-app .bistro-header-inner {
+  width: min(1420px, 100%);
+  padding: 15px clamp(18px, 3vw, 40px);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.bistro-app .bistro-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.bistro-app .bistro-identity strong {
+  font-family: Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.bistro-app .bistro-identity small {
+  display: block;
+  margin-top: 3px;
+}
+.bistro-app .bistro-logo {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e8ece0;
+  color: #285841;
+}
+.bistro-app .bistro-nav {
+  padding: 0;
+  gap: 3px;
+  overflow: visible;
+  justify-content: center;
+}
+.bistro-app .bistro-nav button {
+  color: var(--cd-muted);
+  background: transparent;
+  border-radius: 7px;
+  padding: 10px 13px;
+  white-space: nowrap;
+}
+.bistro-app .bistro-nav button[aria-current="page"] {
+  background: #e7eee2;
+  color: var(--cd-primary);
+}
+.bistro-app .bistro-nav b {
+  background: var(--cd-primary);
+  color: white;
+  border-radius: 100px;
+  padding: 3px 7px;
+  font-size: 0.72rem;
+}
+.bistro-app .bistro-service {
+  display: flex;
+  gap: 6px;
+}
+.bistro-app .bistro-service button {
+  white-space: nowrap;
+}
+.bistro-app .bistro-water {
+  background: transparent;
+  color: var(--cd-ink);
+  border-color: var(--cd-border);
+}
+.bistro-app .bistro-main {
+  width: min(1420px, 100%);
+  padding: 36px clamp(18px, 3vw, 40px) 115px;
+  margin: auto;
+}
+.bistro-app .bistro-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.bistro-app .bistro-heading h1,
+.bistro-app .bistro-receipt h1 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  font-size: clamp(2.3rem, 4.1vw, 3.65rem);
+  margin-bottom: 7px;
+}
+.bistro-app .bistro-dish-count {
+  font-size: 0.86rem;
+  color: var(--cd-muted);
+  flex-shrink: 0;
+}
+.bistro-app .bistro-filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.bistro-app .bistro-filters .cd-search {
+  flex: 1;
+}
+.bistro-app .bistro-menu-layout {
+  display: grid;
+  grid-template-columns: minmax(145px, 175px) minmax(0, 1fr) minmax(
+      248px,
+      285px
+    );
+  gap: 25px;
+  align-items: start;
+}
+.bistro-app .bistro-category-box,
+.bistro-app .bistro-order-card {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+.bistro-app .bistro-category-box h2 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin: 5px 0 11px;
+  color: var(--cd-muted);
+}
+.bistro-app .bistro-categories {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  overflow: visible;
+}
+.bistro-app .bistro-categories button {
+  background: transparent;
+  color: var(--cd-ink);
+  text-align: left;
+  justify-content: space-between;
+  border-radius: 7px;
+  width: 100%;
+  white-space: normal;
+}
+.bistro-app .bistro-categories button[aria-pressed="true"] {
+  background: #e3e9dc;
+  color: #214a36;
+}
+.bistro-app .bistro-menu-list {
+  display: grid;
+  min-width: 0;
+  gap: 28px;
+}
+.bistro-app .bistro-group {
+  border: 1px solid var(--cd-border);
+  background: var(--cd-paper);
+  border-radius: 12px;
+  padding: 0 20px;
+}
+.bistro-app .bistro-group h2 {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  color: #315441;
+  padding: 18px 0 13px;
+}
+.bistro-app .bistro-dish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--cd-border);
+  padding: 19px 0;
+}
+.bistro-app .bistro-dish-copy,
+.bistro-app .bistro-dish-action {
+  min-width: 0;
+}
+.bistro-app .bistro-dish-copy h3 {
+  font-size: 1.13rem;
+  margin: 4px 0 5px;
+}
+.bistro-app .bistro-dish-copy p {
+  font-size: 0.88rem;
+}
+.bistro-app .bistro-dish-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.bistro-app .bistro-dish-action strong {
+  font-size: 0.96rem;
+  font-variant-numeric: tabular-nums;
+}
+.bistro-app .bistro-order-card,
+.bistro-app .bistro-panel {
+  background: var(--cd-paper);
+  border: 1px solid var(--cd-border);
+  border-radius: 12px;
+  padding: 23px;
+  min-width: 0;
+}
+.bistro-app .bistro-order-card {
+  display: grid;
+  gap: 17px;
+}
+.bistro-app .bistro-order-card h2,
+.bistro-app .bistro-panel h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.bistro-app .bistro-order-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bistro-app .bistro-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--cd-border);
+  padding-top: 14px;
+}
+.bistro-app .bistro-total strong {
+  font-size: 1.27rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bistro-app .bistro-primary {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+}
+.bistro-app .bistro-mobile-cart {
+  display: none;
+}
+.bistro-app .bistro-checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.bistro-app .bistro-checkout-summary {
+  position: sticky;
+  top: 20px;
+}
+.bistro-app .bistro-cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  border-top: 1px solid var(--cd-border);
+  padding: 16px 0 0;
+}
+.bistro-app .bistro-cart-line h3 {
+  margin: 0 0 5px;
+  font-size: 1.05rem;
+}
+.bistro-app .bistro-cart-line .cd-quantity {
+  margin-top: 10px;
+}
+.bistro-app .bistro-order-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bistro-app .bistro-receipt {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.bistro-app .bistro-receipt h1 {
+  font-size: clamp(1.8rem, 4vw, 2.55rem);
+}
+.bistro-app .bistro-state-icon {
+  background: #e5eee1;
+  color: var(--cd-primary);
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+}
+.bistro-app .cd-empty button {
+  justify-self: start;
+}
+@media (max-width: 1050px) {
+  .bistro-app .bistro-header-inner {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+  .bistro-app .bistro-nav {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--cd-border);
+    padding-top: 9px;
+  }
+  .bistro-app .bistro-nav button {
+    flex: 1;
+  }
+  .bistro-app .bistro-menu-layout {
+    grid-template-columns: minmax(130px, 170px) minmax(0, 1fr);
+    gap: 21px;
+  }
+  .bistro-app .bistro-order-card {
+    display: none;
+  }
+  .bistro-app .bistro-mobile-cart {
+    display: flex;
+    position: fixed;
+    bottom: max(13px, env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%, 520px);
+    min-height: 56px;
+    padding: 12px 17px;
+    border-radius: 12px;
+    z-index: 6;
+    justify-content: flex-start;
+    box-shadow: 0 6px 25px #213a2c30;
+  }
+  .bistro-app .bistro-mobile-cart strong {
+    margin-left: auto;
+  }
+}
+@media (max-width: 700px) {
+  .bistro-app .bistro-header-inner {
+    padding: 12px 15px 9px;
+    gap: 10px;
+  }
+  .bistro-app .bistro-identity {
+    flex: 1;
+  }
+  .bistro-app .bistro-identity strong {
+    font-size: 1.09rem;
+  }
+  .bistro-app .bistro-logo {
+    width: 39px;
+    height: 39px;
+  }
+  .bistro-app .bistro-service {
+    gap: 4px;
+  }
+  .bistro-app .bistro-service button {
+    padding: 8px 10px;
+  }
+  .bistro-app .bistro-service .bistro-water span {
+    display: none;
+  }
+  .bistro-app .bistro-nav button {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .bistro-app .bistro-nav button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .bistro-app .bistro-main {
+    padding: 26px 15px 105px;
+  }
+  .bistro-app .bistro-heading {
+    margin-bottom: 19px;
+  }
+  .bistro-app .bistro-heading h1 {
+    font-size: clamp(1.92rem, 7.5vw, 2.65rem);
+  }
+  .bistro-app .bistro-heading p {
+    font-size: 0.83rem;
+  }
+  .bistro-app .bistro-dish-count {
+    font-size: 0.72rem;
+  }
+  .bistro-app .bistro-filters {
+    gap: 8px;
+    margin-bottom: 17px;
+  }
+  .bistro-app .bistro-filters .cd-diet span {
+    display: none;
+  }
+  .bistro-app .bistro-filters .cd-diet select {
+    max-width: 117px;
+    font-size: 0.85rem;
+  }
+  .bistro-app .bistro-menu-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bistro-app .bistro-category-box,
+  .bistro-app .bistro-menu-list {
+    width: 100%;
+    position: static;
+  }
+  .bistro-app .bistro-category-box h2 {
+    display: none;
+  }
+  .bistro-app .bistro-categories {
+    display: flex;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    gap: 7px;
+  }
+  .bistro-app .bistro-categories button {
+    width: auto;
+    white-space: nowrap;
+    border-color: var(--cd-border);
+    flex-shrink: 0;
+    border-radius: 30px;
+  }
+  .bistro-app .bistro-categories button svg {
+    display: none;
+  }
+  .bistro-app .bistro-menu-list {
+    gap: 16px;
+  }
+  .bistro-app .bistro-group {
+    padding: 0 15px;
+  }
+  .bistro-app .bistro-group h2 {
+    font-size: 1.4rem;
+    padding-top: 15px;
+  }
+  .bistro-app .bistro-dish {
+    gap: 8px;
+    padding: 15px 0;
+  }
+  .bistro-app .bistro-dish-copy h3 {
+    font-size: 1rem;
+  }
+  .bistro-app .bistro-dish-copy p {
+    font-size: 0.8rem;
+  }
+  .bistro-app .bistro-dish .cd-quantity {
+    gap: 3px;
+  }
+  .bistro-app .bistro-dish .cd-quantity button {
+    min-width: 44px;
+  }
+  .bistro-app .bistro-checkout-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .bistro-app .bistro-checkout-summary {
+    position: static;
+  }
+  .bistro-app .bistro-panel {
+    padding: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .bistro-app .bistro-service .bistro-waiter span {
+    font-size: 0.8rem;
+  }
+  .bistro-app .bistro-nav button {
+    font-size: 0.75rem;
+  }
+  .bistro-app .bistro-dish {
+    align-items: start;
+    flex-direction: column;
+  }
+  .bistro-app .bistro-dish-action {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+@media print {
+  .bistro-app .bistro-header {
+    display: none !important;
+  }
+  .bistro-app .bistro-receipt {
+    border: 0;
+    padding: 0;
+  }
+}
