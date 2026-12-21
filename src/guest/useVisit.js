@@ -133,7 +133,7 @@ export function useVisit(qr) {
     action.run(async () => {
       const signature = JSON.stringify([
         active ? visit.sessionId : null,
-        draft,
+        { note: draft.note, items: draft.items },
       ]);
       if (retry.current?.signature !== signature)
         retry.current = {

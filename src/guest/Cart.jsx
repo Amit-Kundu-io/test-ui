@@ -1,3 +1,4 @@
+import { GuestDetails } from "./components/GuestDetails";
 import React from "react";
 import { useCartScreen } from "./core/useCartScreen";
 import { ThemeIcon } from "./themes/icons";
@@ -13,7 +14,7 @@ export default function Cart({
   blocked,
   onMenu,
 }) {
-  const { note, setNote, lines, subtotal, canSubmit, placeOrder } =
+  const { contact, note, setNote, lines, subtotal, canSubmit, placeOrder } =
     useCartScreen({ menu, cart, submit, busy, blocked });
   return (
     <section className="narrow-content">
@@ -45,6 +46,7 @@ export default function Cart({
               <b>{money(x.price * cart[x.id], menu.currency)}</b>
             </div>
           ))}
+          <GuestDetails contact={contact} />
           <label>
             Kitchen note (optional)
             <textarea

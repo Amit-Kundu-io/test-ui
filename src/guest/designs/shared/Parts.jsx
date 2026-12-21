@@ -1,3 +1,4 @@
+import { GuestDetails } from "../../components/GuestDetails";
 import { Prices, PayOnline } from "../../../components/Prices";
 import React from "react";
 import { Pager, Loading } from "../../../components/Paging";
@@ -91,6 +92,8 @@ export function Quantity({
 }
 export function CartNote({ model }) {
   return (
+    <>
+    <GuestDetails contact={model.contact} />
     <label className="cd-note">
       Kitchen note (optional)
       <textarea
@@ -100,6 +103,7 @@ export function CartNote({ model }) {
         onChange={(e) => model.setNote(e.target.value)}
       />
     </label>
+    </>
   );
 }
 export function CartBlocked({ vm }) {

@@ -22,6 +22,7 @@ export const Ticket = memo(function Ticket({
         <h3 className="grow">{o.tableName}</h3>
         <small>{statusText(status, showFoodStatus)}</small>
       </div>
+      {first && o.contactHint && <p>Guest · {o.contactHint}</p>}
       <div className="row muted">
         <Clock3 size={15} />
         {first

@@ -1,3 +1,4 @@
+import { Subscription } from "./staff/Subscription";
 import TableSearch from "./staff/TableSearch";
 import { statusText } from "./staff/orderActions";
 import React, {
@@ -217,7 +218,7 @@ export default function Staff({ user, call, onSignout }) {
         <div>
           <small>
             {human(role)}
-            {admin && q.data?.plan ? " · " + human(q.data.plan) : ""}
+            {admin && q.data && <Subscription data={q.data} compact />}
           </small>
           <h1>
             {kitchen

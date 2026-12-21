@@ -1,3 +1,4 @@
+import { Subscription } from "./Subscription";
 import { ReceiptSettings } from "./Receipt";
 import { ImageUpload } from "../components/Media";
 import React, { useState } from "react";
@@ -99,6 +100,13 @@ function ConfigForm({ data, call, onSaved }) {
           <ShieldCheck size={23} />
           <h3>Ordering & security</h3>
         </div>
+        <label className="switch-line">
+          <span><b>Require guest name and mobile</b>
+            <small>Ask before every order. Numbers are checked for format only. No OTP is sent.</small>
+          </span>
+          <input type="checkbox" checked={!!form.requireGuestContact}
+            onChange={e => set("requireGuestContact", e.target.checked)} />
+        </label>
         <label className="switch-line">
           <span>
             <b>Require confirmation code</b>
@@ -324,26 +332,7 @@ export default function Settings({
           ),
         )}
       </nav>
-      {tab === "Preferences" && subscription?.plan && (
-        <article className="subscription-summary">
-          <div>
-            <h3>Subscription</h3>
-            <p>
-              {human(subscription.plan)} · Valid until{" "}
-              {subscription.subscriptionValidUntil
-                ? new Date(
-                    subscription.subscriptionValidUntil,
-                  ).toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })
-                : "not configured"}
-            </p>
-          </div>
-          <span className="status-pill available">Active</span>
-        </article>
-      )}
+      {tab === "Preferences" && subscription && <Subscription data={subscription} />}
       {tab === "Preferences" &&
         (q.data ? (
           <>

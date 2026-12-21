@@ -2,6 +2,7 @@
 export function operationalSettings(data) {
   const {
     name,
+    requireGuestContact,
     requireOrderCode,
     showFoodStatus,
     loyaltyEnabled,
@@ -10,6 +11,7 @@ export function operationalSettings(data) {
     loyaltyMaxPercent,
   } = data;
   return {
+    ...(requireGuestContact === undefined ? {} : {requireGuestContact}),
     name,
     requireOrderCode,
     showFoodStatus,

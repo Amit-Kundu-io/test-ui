@@ -131,6 +131,11 @@ export function useGuestController(qr) {
     setTab(t);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
+  // Refresh only when an older menu omitted a newly required field.
+  useEffect(() => {
+    if (!q.data?.requireGuestContact && session.error === "Enter your name and a valid mobile number to place this order.")
+      void q.refetch();
+  }, [session.error, q.data?.requireGuestContact, q.refetch]);
   const menu = q.data;
   const lines = menu ? cartLines(menu, cart) : [];
   const count = lines.reduce((n, x) => n + cart[x.id], 0);
