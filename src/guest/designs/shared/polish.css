@@ -35,3 +35,38 @@
 }
 @media (min-width:1024px){:is(.custom-design,.customer-app) main{padding-inline:clamp(16px,3vw,40px)}}
 @media (prefers-reduced-motion:reduce){:is(.custom-design,.customer-app) *{animation:none!important;transition:none!important}}
+
+/* ===== Legacy presets (MODERN, CLASSIC, WARM, MIDNIGHT, LUXURY, STREET, HERITAGE, MINIMAL, GARDEN, COASTAL) ===== */
+/* The category chip row used to force the whole menu column wider than the screen. */
+.customer-app .theme-menu,
+.customer-app .theme-menu-body,
+.customer-app .theme-menu-results,
+.customer-app .theme-groups,
+.customer-app .theme-group { min-width: 0; max-width: 100%; }
+.customer-app .theme-menu-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.customer-app .theme-categories { max-width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.customer-app .theme-categories::-webkit-scrollbar { display: none; }
+.customer-app .guest-main { min-width: 0; }
+.customer-app .themed-dish .dish-photo { border-radius: calc(var(--t-radius, 14px) - 2px); }
+.customer-app .cart-float button { min-height: 56px; }
+@media (min-width: 651px) {
+  :is(.menu-grid, .menu-masonry, .menu-feature, .menu-board, .menu-sidebar) .themed-dish .dish-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 650px) {
+  /* compact first screen: the header already shows the brand */
+  .customer-app .guest-hero:not(.guest-hero-compact) { padding: 14px; gap: 10px; border-radius: calc(var(--t-radius, 16px) + 2px); }
+  .customer-app .guest-hero:not(.guest-hero-compact) h1 { font-size: 1.5rem; }
+  .customer-app .guest-hero:not(.guest-hero-compact) .hero-title p { display: none; }
+  .customer-app .guest-hero:not(.guest-hero-compact)::after { display: none; }
+  .customer-app .guest-service { gap: 8px; }
+  .customer-app .guest-service button { min-height: 44px; font-size: .92rem; }
+  .customer-app .theme-menu-heading h2 { font-size: 1.4rem; }
+  /* dish rows: photo beside text, never a tall stacked card */
+  .customer-app .themed-dish { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 12px; min-height: 0; padding: 14px; align-content: start; }
+  .customer-app .themed-dish:has(.dish-photo) { grid-template-columns: 84px minmax(0, 1fr); }
+  .customer-app .themed-dish:has(.dish-photo) .dish-photo { grid-row: 1 / span 2; width: 84px; height: 84px; }
+  .customer-app .themed-dish:has(.dish-photo) .dish-info,
+  .customer-app .themed-dish:has(.dish-photo) .dish-actions { grid-column: 2; }
+  .customer-app .dish-info h3 { margin: 3px 0 2px; font-size: 1.05rem; }
+  .customer-app .dish-info p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; }
+}

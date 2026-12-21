@@ -364,3 +364,18 @@
     display: none !important;
   }
 }
+
+/* ---- layout polish: tidy photos, reachable selection bar on phones ---- */
+.royal-app .royal-dish .dish-photo { width: 100%; height: 240px; aspect-ratio: auto; border-radius: 2px; margin-bottom: 10px; }
+@media (max-width: 650px) {
+  .royal-app .royal-dish .dish-photo { height: 150px; }
+  .royal-app .royal-folio-head svg, .royal-app .royal-folio-head p { display: none; }
+  .royal-app .royal-folio-head h2 { font-size: 1.45rem; }
+  .royal-app .royal-masthead { padding: 12px 14px; }
+  .royal-app .royal-masthead .restaurant-logo-image, .royal-app .royal-masthead > svg { width: 36px; height: 36px; }
+  .royal-app .royal-selection { position: fixed; z-index: 40; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 10px 14px; background: var(--cd-paper); border: 1px solid var(--cd-primary); box-shadow: 0 12px 30px #000c; }
+  .royal-app .royal-selection::before { content: none; }
+  .royal-app .royal-selection button { min-height: 46px; }
+  .royal-app .royal-main { padding-bottom: 96px; }
+  .royal-app .royal-service { margin: 0; }
+}

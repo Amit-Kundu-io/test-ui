@@ -378,3 +378,12 @@
     padding: 8px 10px;
   }
 }
+
+/* ---- layout polish ---- */
+.street-app .street-ticket .dish-photo { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 4px; }
+@media (max-width: 560px) {
+  .street-app .street-title h1 { font-size: 1.5rem; padding: 8px 12px; }
+  .street-app .street-title svg { width: 30px; height: 30px; }
+  .street-app .street-category { scrollbar-width: none; }
+  .street-app .street-ticket .dish-photo { aspect-ratio: 2 / 1; }
+}

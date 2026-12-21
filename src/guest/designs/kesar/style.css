@@ -1,0 +1,252 @@
+/* Kesar — plum & saffron. System serif stack only (the app CSP allows no web fonts). */
+.kesar-app {
+  --k-plum: #4a1237;
+  --k-plum-hi: color-mix(in srgb, var(--k-plum) 82%, #fff);
+  --k-saffron: #e4701b;
+  --k-saffron-ink: #a94606;
+  --k-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif;
+  --k-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --k-nav-h: 68px;
+  --cd-bg: #fbf2e7;
+  --cd-paper: #fffaf3;
+  --cd-ink: #3b1029;
+  --cd-muted: #6f5967;
+  --cd-border: #e8d8c6;
+  --cd-primary: var(--k-plum);
+  --cd-on: #fff;
+  --cd-round: 14px;
+  --cd-error: #b3261e;
+  font-family: var(--k-sans);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(var(--k-nav-h) + env(safe-area-inset-bottom));
+}
+.kesar-app h1, .kesar-app h2, .kesar-app h3, .kesar-app h4, .kesar-app .k-nav span, .kesar-app .k-checkout strong { font-family: var(--k-serif); }
+.kesar-app button { cursor: pointer; transition: transform .08s, background-color .15s, opacity .15s; }
+.kesar-app button:active:not(:disabled) { transform: scale(.97); }
+.kesar-app .k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* header */
+.kesar-app .k-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 6px; max-width: 1240px; margin: 0 auto; }
+.kesar-app .k-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.kesar-app .k-brand h1 { font-size: clamp(1.7rem, 7vw, 2.3rem); font-weight: 500; letter-spacing: -.02em; color: var(--k-plum); line-height: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kesar-app .k-brand p { display: flex; align-items: center; gap: 5px; margin-top: 6px; color: var(--cd-ink); font-weight: 600; font-size: .92rem; }
+.kesar-app .k-brand p svg { color: var(--k-saffron); }
+.kesar-app .k-logo { display: grid; place-items: center; color: var(--k-saffron); padding-right: 12px; border-right: 1px solid var(--cd-border); }
+.kesar-app .k-brand .restaurant-logo-image { width: 46px; height: 46px; border-radius: 12px; }
+.kesar-app .k-call { background: var(--k-plum); color: #fff; border-radius: 999px; min-height: 50px; padding: 0 20px; font-family: var(--k-serif); font-size: 1.02rem; font-weight: 500; white-space: nowrap; box-shadow: 0 6px 16px -8px var(--k-plum); flex-shrink: 0; }
+.kesar-app .k-call:disabled { opacity: .8; background: color-mix(in srgb, var(--k-plum) 70%, #888); }
+@media (max-width: 380px) { .kesar-app .k-call span { display: none; } .kesar-app .k-call { padding: 0 14px; } }
+
+/* main column */
+.kesar-app .k-main { max-width: 1240px; margin: 0 auto; padding: 4px 16px 28px; }
+.kesar-app .k-home, .kesar-app .k-page { display: grid; gap: 16px; }
+.kesar-app .k-page { max-width: 720px; margin: 0 auto; width: 100%; padding-top: 8px; }
+.kesar-app .guest-feedback .notice { background: #fff; border-radius: 14px; }
+
+/* search */
+.kesar-app .k-searchbar { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; gap: 0; margin: 0 -16px; padding: 8px 16px; background: color-mix(in srgb, var(--cd-bg) 94%, transparent); backdrop-filter: blur(8px); }
+.kesar-app .k-search { flex: 1; display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border: 1.5px solid #c9b6bf; border-right: 0; border-radius: 16px 0 0 16px; background: var(--cd-paper); color: var(--cd-ink); }
+.kesar-app .k-search:focus-within { border-color: var(--k-plum); box-shadow: 0 0 0 3px color-mix(in srgb, var(--k-plum) 18%, transparent); }
+.kesar-app .k-search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; min-height: 48px; font-size: 1rem; font-family: var(--k-serif); outline: 0; }
+.kesar-app .k-search input::placeholder { color: #7a6672; }
+.kesar-app .k-filter { position: relative; min-height: 52px; min-width: 56px; padding: 0; border: 1.5px solid #c9b6bf; border-left: 1px solid var(--cd-border); border-radius: 0 16px 16px 0; background: var(--cd-paper); color: var(--k-plum); }
+.kesar-app .k-filter[data-active]::after { content: ""; position: absolute; top: 10px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--k-saffron); border: 2px solid var(--cd-paper); }
+
+/* hero */
+.kesar-app .k-hero { position: relative; min-height: 220px; border-radius: 22px; overflow: hidden; color: #fff; isolation: isolate; background: radial-gradient(120% 140% at 85% 0%, var(--k-plum-hi), var(--k-plum) 62%); display: flex; align-items: stretch; }
+.kesar-app .k-hero::before { content: ""; position: absolute; z-index: -2; right: 4%; top: -10%; width: 58%; height: 78%; border: 1.5px solid rgba(238, 190, 120, .5); border-bottom: 0; border-radius: 999px 999px 0 0; }
+.kesar-app .k-hero img { position: absolute; z-index: -1; right: 0; bottom: 0; width: 66%; height: 100%; object-fit: cover; object-position: 30% 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.kesar-app .k-hero-copy { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px; max-width: 58%; }
+.kesar-app .k-eyebrow { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: #f3d9b8; }
+.kesar-app .k-eyebrow::after { content: ""; display: block; width: 38px; height: 3px; margin-top: 10px; background: var(--k-saffron); border-radius: 2px; }
+.kesar-app .k-hero h2 { font-size: clamp(1.9rem, 8.5vw, 2.7rem); font-weight: 500; line-height: 1.02; color: #fff; text-wrap: balance; }
+.kesar-app .k-hero-buy { display: flex; align-items: center; gap: 12px; }
+.kesar-app .k-hero-buy b { font-family: var(--k-serif); font-size: 1.55rem; font-weight: 500; }
+
+/* category rail */
+.kesar-app .k-rail { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin: 0 -16px; padding: 2px 8px 0; }
+.kesar-app .k-rail::-webkit-scrollbar { display: none; }
+.kesar-app .k-rail button { position: relative; flex: 0 0 auto; min-width: 84px; background: none; color: var(--cd-ink); border: 0; border-radius: 0; flex-direction: column; gap: 6px; padding: 4px 10px 12px; scroll-snap-align: center; font-weight: 500; }
+.kesar-app .k-rail button + button::before { content: ""; position: absolute; left: 0; top: 14px; height: 52px; width: 1px; background: var(--cd-border); }
+.kesar-app .k-thumb { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; overflow: hidden; background: #f1e1cd; color: var(--k-saffron-ink); border: 2px solid transparent; transition: border-color .15s; }
+.kesar-app .k-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.kesar-app .k-cat-name { font-family: var(--k-serif); font-size: 1rem; color: var(--cd-muted); }
+.kesar-app .k-rail button[aria-pressed="true"] .k-cat-name { color: var(--k-plum); font-weight: 700; }
+.kesar-app .k-rail button[aria-pressed="true"] .k-thumb { border-color: var(--k-saffron); }
+.kesar-app .k-rail button[aria-pressed="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 3px; border-radius: 3px; background: var(--k-saffron); }
+
+/* toolbar + switch */
+.kesar-app .k-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kesar-app .k-toolbar h2 { font-size: clamp(1.5rem, 6vw, 1.9rem); font-weight: 700; color: var(--k-plum); letter-spacing: -.01em; }
+.kesar-app .k-switch { flex-direction: row; align-items: center; gap: 10px; min-height: 44px; font-family: var(--k-serif); font-size: 1.02rem; font-weight: 500; color: var(--k-plum); cursor: pointer; position: relative; }
+.kesar-app .k-switch input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.kesar-app .k-switch i { position: relative; width: 52px; height: 30px; border-radius: 99px; background: #cbbcc3; transition: background .2s; flex-shrink: 0; }
+.kesar-app .k-switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0004; transition: transform .2s; }
+.kesar-app .k-switch input:checked + i { background: #3d8a4e; }
+.kesar-app .k-switch input:checked + i::after { transform: translateX(22px); }
+.kesar-app .k-switch input:focus-visible + i { outline: 3px solid var(--k-plum); outline-offset: 3px; }
+.kesar-app .k-hint { padding: 10px 14px; border-radius: 12px; background: #fff1d6; color: #6b4300; font-size: .9rem; }
+
+/* dish grid + cards */
+.kesar-app .k-group { display: grid; gap: 12px; }
+.kesar-app .k-group > h3 { font-size: 1.25rem; color: var(--cd-ink); font-weight: 600; padding-top: 6px; }
+.kesar-app .k-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kesar-app .k-card { display: flex; flex-direction: column; background: var(--cd-paper); border: 1px solid var(--cd-border); border-radius: 18px; overflow: hidden; transition: box-shadow .2s, border-color .2s; }
+.kesar-app .k-card[data-incart] { border-color: var(--k-saffron); box-shadow: 0 0 0 1px var(--k-saffron); }
+.kesar-app .k-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg, #f6e3cb, #efd0b0); display: grid; place-items: center; }
+.kesar-app .k-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; border-radius: 0; object-fit: cover; }
+.kesar-app .k-photo span { font-family: var(--k-serif); font-size: 2.6rem; color: #b98757; }
+.kesar-app .k-card-body { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 12px; flex: 1; }
+.kesar-app .k-card h4 { margin: 0; display: flex; align-items: flex-start; gap: 8px; font-size: 1.05rem; font-weight: 600; line-height: 1.22; color: var(--k-plum); }
+.kesar-app .k-card h4 .k-diet { margin-top: 3px; }
+.kesar-app .k-card p { font-size: .82rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kesar-app .k-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.kesar-app .k-card-foot b { font-family: var(--k-serif); font-size: 1.28rem; font-weight: 500; color: var(--cd-ink); }
+.kesar-app .k-diet { flex: none; position: relative; width: 17px; height: 17px; border: 1.6px solid #2f8a3f; border-radius: 3px; background: #fff; }
+.kesar-app .k-diet::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #2f8a3f; }
+.kesar-app .k-diet.NON_VEG { border-color: #c1321f; } .kesar-app .k-diet.NON_VEG::after { background: #c1321f; }
+.kesar-app .k-diet.EGG { border-color: #c98a10; } .kesar-app .k-diet.EGG::after { background: #c98a10; }
+
+/* add / stepper */
+.kesar-app .k-add { min-height: 40px; padding: 0 14px; gap: 4px; background: transparent; color: var(--k-saffron-ink); border: 1.5px solid var(--k-saffron); border-radius: 10px; font-family: var(--k-serif); font-size: .98rem; letter-spacing: .03em; }
+.kesar-app .k-add:hover:not(:disabled) { background: #fff1e2; }
+.kesar-app .k-add.round { min-height: 46px; padding: 0; width: 46px; border-radius: 50%; background: #fff; color: var(--k-plum); border-color: #fff; font-size: 0; }
+.kesar-app .k-add.round svg { width: 22px; height: 22px; }
+.kesar-app .k-step { display: inline-flex; align-items: center; border: 1.5px solid var(--k-saffron); border-radius: 10px; background: #fff1e2; overflow: hidden; }
+.kesar-app .k-step button { min-height: 40px; min-width: 40px; padding: 0; background: transparent; color: var(--k-saffron-ink); border: 0; border-radius: 0; }
+.kesar-app .k-step output { min-width: 1.6em; text-align: center; font-weight: 700; color: var(--k-plum); font-variant-numeric: tabular-nums; }
+.kesar-app .k-step.round { background: #fff; border-color: #fff; border-radius: 99px; }
+.kesar-app .k-step.round button, .kesar-app .k-step.round output { color: var(--k-plum); }
+.kesar-app .k-add:disabled, .kesar-app .k-step button:disabled { opacity: .45; }
+
+/* cart bar + nav */
+.kesar-app:has(.k-cartbar) .k-main { padding-bottom: 104px; }
+.kesar-app .k-cartbar { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(var(--k-nav-h) + env(safe-area-inset-bottom) + 10px); display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 0 18px; border-radius: 18px; background: var(--k-plum); color: #fff; box-shadow: 0 14px 30px -12px rgba(40, 6, 28, .7); font-family: var(--k-serif); font-size: 1.1rem; font-weight: 500; animation: k-rise .25s ease; }
+.kesar-app .k-cart-sum { flex: 1; text-align: left; padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .3); font-variant-numeric: tabular-nums; }
+.kesar-app .k-cart-go { display: inline-flex; align-items: center; gap: 8px; }
+.kesar-app .k-nav { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--cd-paper) 96%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--cd-border); }
+.kesar-app .k-nav button { position: relative; flex-direction: column; gap: 4px; min-height: 56px; padding: 6px 4px 10px; background: none; border: 0; border-radius: 0; color: var(--cd-muted); font-weight: 500; }
+.kesar-app .k-nav span { font-size: .84rem; }
+.kesar-app .k-nav button[aria-current="page"] { color: var(--k-saffron-ink); }
+.kesar-app .k-nav button[aria-current="page"] svg { color: var(--k-saffron); }
+.kesar-app .k-nav button[aria-current="page"]::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 40px; height: 3px; margin-left: -20px; border-radius: 3px; background: var(--k-saffron); }
+.kesar-app .k-pip { position: absolute; top: 8px; left: calc(50% + 8px); width: 10px; height: 10px; border-radius: 50%; background: var(--k-saffron); border: 2px solid var(--cd-paper); }
+.kesar-app[data-tab="cart"] .k-nav { display: none; }
+.kesar-app[data-tab="cart"] { padding-bottom: 0; }
+
+/* sheet */
+.kesar-app .k-sheet, .k-sheet { border: 0; padding: 0; margin: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; border-radius: 24px 24px 0 0; background: #fffaf3; color: #3b1029; font-family: system-ui, sans-serif; }
+.k-sheet::backdrop { background: rgba(40, 8, 28, .55); backdrop-filter: blur(2px); }
+.k-sheet[open] { animation: k-rise .22s ease; }
+.k-sheet * { box-sizing: border-box; }
+.k-sheet-body { display: grid; gap: 16px; padding: 10px 20px calc(22px + env(safe-area-inset-bottom)); }
+.k-sheet-grip { width: 44px; height: 4px; border-radius: 4px; background: #d8c6b4; margin: 0 auto; }
+.k-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.k-sheet-head h2 { margin: 0; font-family: "Iowan Old Style", Georgia, serif; font-size: 1.5rem; font-weight: 600; color: #4a1237; }
+.k-sheet-head h2:focus { outline: 0; }
+.k-sheet-head button, .k-sheet button { font: inherit; cursor: pointer; }
+.k-sheet-head button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #e8d8c6; background: #fff; color: #3b1029; display: grid; place-items: center; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.k-chips button { min-height: 46px; padding: 0 18px; border-radius: 99px; border: 1.5px solid #d9c7b6; background: #fff; color: #3b1029; font-size: 1rem; }
+.k-chips button[aria-checked="true"] { background: #4a1237; border-color: #4a1237; color: #fff; }
+.k-sheet-actions, .k-service { display: grid; gap: 10px; }
+.k-sheet-actions { grid-template-columns: auto 1fr; }
+.k-sheet-actions button, .k-service button { min-height: 52px; border-radius: 14px; border: 0; background: #4a1237; color: #fff; font-size: 1.02rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; }
+.k-sheet-actions .k-ghost { background: transparent; color: #4a1237; border: 1.5px solid #d9c7b6; }
+.k-service button:disabled { opacity: .5; }
+.k-service p { margin: 0; color: #6f5967; }
+body:has(dialog.k-sheet[open]) { overflow: hidden; }
+
+/* toast */
+.kesar-app .k-toast { position: fixed; z-index: 60; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); max-width: min(92vw, 460px); padding: 12px 18px; border-radius: 14px; background: #2b0b1f; color: #fff; box-shadow: 0 12px 30px -10px #0008; animation: k-drop .25s ease; font-weight: 500; }
+
+/* empty + generic buttons */
+.kesar-app .k-empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 36px 16px; color: var(--cd-muted); }
+.kesar-app .k-empty svg { color: var(--k-saffron); }
+.kesar-app .k-empty h3 { color: var(--k-plum); font-size: 1.4rem; }
+.kesar-app .k-empty button, .kesar-app .k-wide, .kesar-app .k-actions button, .kesar-app .k-card-plain > button { min-height: 52px; padding: 0 22px; border-radius: 14px; font-family: var(--k-serif); font-size: 1.05rem; }
+.kesar-app .k-wide { width: 100%; }
+.kesar-app .k-ghost { background: transparent; color: var(--k-plum); border: 1.5px solid #cdb9c2; }
+.kesar-app .k-stack { display: grid; gap: 14px; }
+.kesar-app .k-fine { font-size: .85rem; }
+.kesar-app .k-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+
+/* page header (cart / orders / bill) */
+.kesar-app .k-page-head { display: flex; align-items: center; gap: 14px; }
+.kesar-app .k-page-head h1 { font-size: clamp(1.7rem, 7vw, 2.2rem); font-weight: 500; color: var(--k-plum); }
+.kesar-app .k-page-head p { margin-top: 2px; font-size: .92rem; }
+.kesar-app .k-back { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%; background: var(--cd-paper); color: var(--k-plum); border: 1px solid var(--cd-border); flex-shrink: 0; }
+.kesar-app .k-head-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f3dfc6; color: var(--k-plum); flex-shrink: 0; }
+
+/* cart */
+.kesar-app .k-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.kesar-app .k-lines li { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; padding: 10px; background: var(--cd-paper); border: 1px solid var(--cd-border); border-radius: 16px; }
+.kesar-app .k-photo.sm { width: 76px; height: 76px; aspect-ratio: auto; border-radius: 12px; }
+.kesar-app .k-photo.sm span { font-size: 1.6rem; }
+.kesar-app .k-line-main { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.kesar-app .k-line-main h3 { display: flex; gap: 8px; align-items: center; font-size: 1.05rem; font-weight: 600; color: var(--k-plum); }
+.kesar-app .k-lines li > b { font-family: var(--k-serif); font-size: 1.15rem; font-weight: 500; align-self: start; }
+.kesar-app .cd-note textarea { background: var(--cd-paper); border-radius: 14px; }
+.kesar-app .k-checkout { position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--cd-bg) 96%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--cd-border); }
+.kesar-app .k-checkout small { display: block; font-size: .8rem; }
+.kesar-app .k-checkout strong { font-size: 1.6rem; font-weight: 500; color: var(--k-plum); }
+.kesar-app .k-checkout button { flex: 1; max-width: 280px; min-height: 54px; border-radius: 16px; font-family: var(--k-serif); font-size: 1.1rem; }
+
+/* orders / bill */
+.kesar-app .k-card-plain, .kesar-app .k-order, .kesar-app .k-estimate, .kesar-app .cd-rewards { background: var(--cd-paper); border: 1px solid var(--cd-border); border-radius: 18px; padding: 16px; }
+.kesar-app .k-order { display: grid; gap: 12px; border-left: 4px solid #d9c7b6; }
+.kesar-app .k-order[data-status="PREPARING"], .kesar-app .k-order[data-status="PLACED"] { border-left-color: var(--k-saffron); }
+.kesar-app .k-order[data-status="READY"], .kesar-app .k-order[data-status="SERVED"] { border-left-color: #3d8a4e; }
+.kesar-app .k-order[data-status="CANCELLED"] { border-left-color: #b3261e; }
+.kesar-app .k-order-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-family: var(--k-serif); font-size: 1.1rem; }
+.kesar-app .k-status { font-family: var(--k-sans); font-size: .78rem; font-weight: 700; padding: 4px 11px; border-radius: 99px; background: #f3e6d3; color: #6b4300; }
+.kesar-app [data-status="READY"] .k-status, .kesar-app [data-status="SERVED"] .k-status { background: #dff2e1; color: #1d5a2a; }
+.kesar-app [data-status="CANCELLED"] .k-status { background: #fbe0dc; color: #8f1d12; }
+.kesar-app .k-estimate { display: grid; gap: 4px; background: var(--k-plum); border: 0; color: #fff; }
+.kesar-app .k-estimate small, .kesar-app .k-estimate strong { color: #fff; }
+.kesar-app .k-estimate strong { font-family: var(--k-serif); font-size: 2.1rem; font-weight: 500; }
+.kesar-app .cd-rewards .row { display: flex; justify-content: space-between; gap: 12px; }
+.kesar-app .k-bill-status { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; }
+.kesar-app .k-bill-status b { display: block; } .kesar-app .k-bill-status span { font-size: .9rem; }
+.kesar-app .k-bill-status.paid { background: #dff2e1; color: #1d5a2a; } .kesar-app .k-bill-status.due { background: #fff1d6; color: #6b4300; }
+.kesar-app .k-paper { background: #fff; border-style: dashed; }
+.kesar-app .k-paper > h3:not(.k-sr) { display: none; }
+.kesar-app .k-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; counter-reset: s; }
+.kesar-app .k-steps li { counter-increment: s; display: grid; gap: 6px; font-size: .82rem; color: var(--cd-muted); padding-top: 12px; border-top: 4px solid #e4d3c1; }
+.kesar-app .k-steps li[data-done] { border-top-color: #3d8a4e; color: #1d5a2a; }
+.kesar-app .k-steps li[aria-current] { border-top-color: var(--k-saffron); color: var(--k-saffron-ink); font-weight: 700; }
+.kesar-app .cd-code { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .3em; font-size: 2.2rem; padding: 14px; text-align: center; background: #fff; border: 2px dashed var(--k-saffron); border-radius: 16px; color: var(--k-plum); }
+.kesar-app .restova-pager { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 10px 0; }
+
+@keyframes k-rise { from { transform: translateY(24px); opacity: 0; } }
+@keyframes k-drop { from { transform: translate(-50%, -12px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kesar-app *, .k-sheet { animation: none !important; transition: none !important; } }
+
+/* tablet / desktop */
+@media (min-width: 700px) {
+  .kesar-app .k-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .kesar-app .k-main, .kesar-app .k-head { padding-left: 28px; padding-right: 28px; }
+  .kesar-app .k-searchbar { margin: 0 -28px; padding: 10px 28px; }
+  .kesar-app .k-rail { margin: 0 -8px; }
+  .kesar-app .k-hero { min-height: 280px; }
+  .kesar-app .k-hero-copy { padding: 36px; max-width: 50%; }
+  .k-sheet { margin: auto; width: min(480px, 92vw); border-radius: 24px; }
+}
+@media (min-width: 900px) {
+  .kesar-app { padding-bottom: 40px; }
+  .kesar-app .k-head { min-height: 84px; }
+  .kesar-app .k-nav { top: 0; bottom: auto; left: 50%; right: auto; width: min(460px, 44vw); transform: translateX(-50%); grid-template-columns: repeat(4, 1fr); padding: 0; background: transparent; border: 0; backdrop-filter: none; height: 84px; }
+  .kesar-app .k-nav button { flex-direction: row; gap: 8px; min-height: 84px; padding: 0 6px; }
+  .kesar-app .k-nav button svg { width: 22px; height: 22px; }
+  .kesar-app .k-nav button[aria-current="page"]::after { width: 70%; margin-left: -35%; }
+  .kesar-app .k-pip { top: 28px; left: auto; right: 4px; }
+  .kesar-app[data-tab="cart"] .k-nav { display: grid; }
+  .kesar-app .k-cartbar { left: 50%; right: auto; width: min(560px, 90vw); bottom: 24px; transform: translateX(-50%); animation: none; }
+  .kesar-app .k-checkout { position: static; margin: 6px 0 0; border: 0; padding: 0; background: none; backdrop-filter: none; }
+}
+@media (min-width: 1180px) {
+  .kesar-app .k-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kesar-app .k-hero { min-height: 320px; }
+  .kesar-app .k-hero-copy { max-width: 44%; }
+  .kesar-app .k-rail button { min-width: 100px; } .kesar-app .k-thumb { width: 72px; height: 72px; }
+}

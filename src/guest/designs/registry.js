@@ -2,6 +2,14 @@
 export const DESIGNS = Object.freeze(
   [
     {
+      id: "CUSTOM_KESAR",
+      label: "Kesar",
+      description:
+        "Indian fine-casual app · chef's pick, photo categories and bottom navigation",
+      preview: "#4a1237",
+      load: () => import("./kesar/index.jsx"),
+    },
+    {
       id: "CUSTOM_CAFE",
       label: "Coffee house",
       description:

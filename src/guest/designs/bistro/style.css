@@ -493,3 +493,17 @@
     padding: 0;
   }
 }
+
+/* ---- layout polish: text column always fills the row, photos keep one size ---- */
+.bistro-app .bistro-dish-copy { flex: 1; min-width: 0; }
+.bistro-app .bistro-dish .dish-photo { width: 96px; height: 96px; border-radius: 12px; }
+@media (max-width: 650px) {
+  .bistro-app .bistro-dish .dish-photo { width: 76px; height: 76px; }
+  .bistro-app .bistro-heading p { display: none; }
+  .bistro-app .bistro-heading { margin-bottom: 12px; }
+  .bistro-app .bistro-categories { scrollbar-width: none; margin: 0 -2px; }
+  .bistro-app .bistro-dish-copy p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 360px) {
+  .bistro-app .bistro-dish .dish-photo { width: 64px; height: 64px; }
+}
