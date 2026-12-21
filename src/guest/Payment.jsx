@@ -1,3 +1,5 @@
+import { PointsBalance } from "./components/PointsBalance";
+import ReviewLinks from "./components/ReviewLinks";
 import { Prices, PayOnline } from "../components/Prices";
 import React, { useState } from "react";
 import { ThemeIcon } from "./themes/icons";
@@ -9,6 +11,7 @@ import { paymentStage } from "./core/checkoutModel";
 
 function Checkout({ menu, session, alreadyRequested }) {
   const {
+    reuse,
     join,
     setJoin,
     form,
@@ -46,6 +49,10 @@ function Checkout({ menu, session, alreadyRequested }) {
                 </p>
               </div>
             </div>
+            <PointsBalance
+              linked={linked}
+              balance={session.feed.data?.loyaltyBalance}
+            />
             {linked && (
               <p role="status">
                 Rewards linked to this visit.{" "}
@@ -76,34 +83,43 @@ function Checkout({ menu, session, alreadyRequested }) {
                   Estimated rewards: <b>{estimatedPoints} points</b> before
                   discounts. Points are credited after full payment.
                 </p>
-                <label>
-                  Name
-                  <input
-                    value={form.name}
-                    required
-                    maxLength={100}
-                    autoComplete="name"
-                    onChange={(e) => update("name", e.target.value)}
-                  />
-                </label>
-                <label>
-                  Mobile number
-                  <input
-                    value={form.phone}
-                    required
-                    type="tel"
-                    maxLength={30}
-                    autoComplete="tel"
-                    inputMode="tel"
-                    placeholder="+91 98765 43210"
-                    onChange={(e) => update("phone", e.target.value)}
-                  />
-                </label>
-                {form.phone && !phoneValid && (
-                  <p role="alert">
-                    Enter a valid mobile number, including country code if
-                    needed.
+                {reuse ? (
+                  <p>
+                    We’ll use the name and mobile number from your first order
+                    for rewards.
                   </p>
+                ) : (
+                  <>
+                    <label>
+                      Name
+                      <input
+                        value={form.name}
+                        required
+                        maxLength={100}
+                        autoComplete="name"
+                        onChange={(e) => update("name", e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Mobile number
+                      <input
+                        value={form.phone}
+                        required
+                        type="tel"
+                        maxLength={30}
+                        autoComplete="tel"
+                        inputMode="tel"
+                        placeholder="+91 98765 43210"
+                        onChange={(e) => update("phone", e.target.value)}
+                      />
+                    </label>
+                    {form.phone && !phoneValid && (
+                      <p role="alert">
+                        Enter a valid mobile number, including country code if
+                        needed.
+                      </p>
+                    )}
+                  </>
                 )}
                 <label className="check-row">
                   <input
@@ -134,7 +150,7 @@ function Checkout({ menu, session, alreadyRequested }) {
     </article>
   );
 }
-function Receipt({ bill, end }) {
+function Receipt({ bill, end, links, balance }) {
   return (
     <article className="receipt checkout-card">
       <h2>Your bill</h2>
@@ -159,6 +175,8 @@ function Receipt({ bill, end }) {
       </div>
       <Prices value={bill} />
       <PayOnline bill={bill} />
+      <PointsBalance balance={balance} bill={bill} />
+      <ReviewLinks links={links} paid={bill.paid} />
       {bill.loyaltyDiscount > 0 && (
         <div className="row">
           <span className="grow">Loyalty discount</span>−{" "}
@@ -169,15 +187,22 @@ function Receipt({ bill, end }) {
         <b className="grow">Total</b>
         <h3>{money(bill.total, bill.currency)}</h3>
       </div>
-      <div className={"bill-status " + (bill.paid ? "paid" : "due")} role="status">
+      <div
+        className={"bill-status " + (bill.paid ? "paid" : "due")}
+        role="status"
+      >
         <ThemeIcon name={bill.paid ? "done" : "pending"} size={22} />
         <div>
           {bill.paid ? "Paid in full" : "Awaiting payment"}
           <small>
             {bill.paid
               ? "Thank you for dining with us!" +
-                (bill.loyaltyEarned > 0 ? " You earned " + bill.loyaltyEarned + " points." : "")
-              : "Balance " + money(bill.balanceDue, bill.currency) + " · pay your server or use Pay online."}
+                (balance == null && bill.loyaltyEarned > 0
+                  ? " You earned " + bill.loyaltyEarned + " points."
+                  : "")
+              : "Balance " +
+                money(bill.balanceDue, bill.currency) +
+                " · pay your server or use Pay online."}
           </small>
         </div>
       </div>
@@ -345,6 +370,8 @@ export default function Payment({ menu, session, onMenu }) {
     return (
       <section className="narrow-content">
         <Receipt
+          links={feed.data.reviewLinks}
+          balance={feed.data.loyaltyBalance}
           bill={bill}
           end={() => {
             save(null);

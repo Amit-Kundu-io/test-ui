@@ -1,3 +1,5 @@
+import { PointsBalance } from "../../components/PointsBalance";
+import ReviewLinks from "../../components/ReviewLinks";
 import { GuestDetails } from "../../components/GuestDetails";
 import { Prices, PayOnline } from "../../../components/Prices";
 import React from "react";
@@ -93,16 +95,16 @@ export function Quantity({
 export function CartNote({ model }) {
   return (
     <>
-    <GuestDetails contact={model.contact} />
-    <label className="cd-note">
-      Kitchen note (optional)
-      <textarea
-        maxLength={500}
-        placeholder="Allergies, spice level, preferences…"
-        value={model.note}
-        onChange={(e) => model.setNote(e.target.value)}
-      />
-    </label>
+      <GuestDetails contact={model.contact} />
+      <label className="cd-note">
+        Kitchen note (optional)
+        <textarea
+          maxLength={500}
+          placeholder="Allergies, spice level, preferences…"
+          value={model.note}
+          onChange={(e) => model.setNote(e.target.value)}
+        />
+      </label>
     </>
   );
 }
@@ -127,6 +129,7 @@ export function CheckoutFields({ p, Icon }) {
       <p>
         1 point per {money(p.menu.loyaltySpendPerPoint, p.menu.currency)} paid.
       </p>
+      <PointsBalance linked={c.linked} balance={p.loyaltyBalance} />
       {c.linked && (
         <p role="status">
           Rewards linked to this visit.{" "}
@@ -161,31 +164,40 @@ export function CheckoutFields({ p, Icon }) {
             Staff confirm any requested redemption. Your balance is not exposed
             by entering a mobile number.
           </p>
-          <label>
-            Name
-            <input
-              required
-              autoComplete="name"
-              maxLength={100}
-              value={c.form.name}
-              onChange={(e) => c.update("name", e.target.value)}
-            />
-          </label>
-          <label>
-            Mobile number
-            <input
-              type="tel"
-              required
-              autoComplete="tel"
-              maxLength={30}
-              value={c.form.phone}
-              onChange={(e) => c.update("phone", e.target.value)}
-            />
-          </label>
-          {c.form.phone && !c.phoneValid && (
-            <p role="alert">
-              Enter a valid mobile number with country code if needed.
+          {c.reuse ? (
+            <p>
+              We’ll use the name and mobile number from your first order for
+              rewards.
             </p>
+          ) : (
+            <>
+              <label>
+                Name
+                <input
+                  required
+                  autoComplete="name"
+                  maxLength={100}
+                  value={c.form.name}
+                  onChange={(e) => c.update("name", e.target.value)}
+                />
+              </label>
+              <label>
+                Mobile number
+                <input
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  maxLength={30}
+                  value={c.form.phone}
+                  onChange={(e) => c.update("phone", e.target.value)}
+                />
+              </label>
+              {c.form.phone && !c.phoneValid && (
+                <p role="alert">
+                  Enter a valid mobile number with country code if needed.
+                </p>
+              )}
+            </>
           )}
           <label className="cd-check">
             <input
@@ -329,8 +341,10 @@ export function ReceiptDetails({ p }) {
           <dd>{money(b.balanceDue, b.currency)}</dd>
         </div>
       </dl>
+      <PointsBalance balance={p.loyaltyBalance} bill={b} />
+      <ReviewLinks links={p.reviewLinks} paid={b.paid} />
       <h3>{b.paid ? "Paid in full" : "Awaiting payment"}</h3>
-      {b.paid && b.loyaltyEarned > 0 && (
+      {b.paid && p.loyaltyBalance == null && b.loyaltyEarned > 0 && (
         <p>You earned {b.loyaltyEarned} points.</p>
       )}
     </>

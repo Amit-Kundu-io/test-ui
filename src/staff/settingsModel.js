@@ -11,7 +11,8 @@ export function operationalSettings(data) {
     loyaltyMaxPercent,
   } = data;
   return {
-    ...(requireGuestContact === undefined ? {} : {requireGuestContact}),
+    ...(data.reviewLinks == null ? {} : { reviewLinks: data.reviewLinks }),
+    ...(requireGuestContact === undefined ? {} : { requireGuestContact }),
     name,
     requireOrderCode,
     showFoodStatus,

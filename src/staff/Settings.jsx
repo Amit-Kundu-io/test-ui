@@ -1,3 +1,4 @@
+import ReviewSettings from "./ReviewSettings";
 import { Subscription } from "./Subscription";
 import { ReceiptSettings } from "./Receipt";
 import { ImageUpload } from "../components/Media";
@@ -101,11 +102,18 @@ function ConfigForm({ data, call, onSaved }) {
           <h3>Ordering & security</h3>
         </div>
         <label className="switch-line">
-          <span><b>Require guest name and mobile</b>
-            <small>Ask before every order. Numbers are checked for format only. No OTP is sent.</small>
+          <span>
+            <b>Require guest name and mobile</b>
+            <small>
+              Ask before every order. Numbers are checked for format only. No
+              OTP is sent.
+            </small>
           </span>
-          <input type="checkbox" checked={!!form.requireGuestContact}
-            onChange={e => set("requireGuestContact", e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={!!form.requireGuestContact}
+            onChange={(e) => set("requireGuestContact", e.target.checked)}
+          />
         </label>
         <label className="switch-line">
           <span>
@@ -176,6 +184,10 @@ function ConfigForm({ data, call, onSaved }) {
           it with customers.
         </small>
       </article>
+      <ReviewSettings
+        links={form.reviewLinks}
+        change={(links) => set("reviewLinks", links)}
+      />
       <article>
         <div className="row">
           <Gift size={23} />
@@ -184,7 +196,9 @@ function ConfigForm({ data, call, onSaved }) {
         <label className="switch-line">
           <span>
             <b>Enable loyalty program</b>
-            <small>Optional name and mobile number at checkout.</small>
+            <small>
+              Guests can use their order details when joining rewards.
+            </small>
           </span>
           <input
             type="checkbox"
@@ -332,7 +346,9 @@ export default function Settings({
           ),
         )}
       </nav>
-      {tab === "Preferences" && subscription && <Subscription data={subscription} />}
+      {tab === "Preferences" && subscription && (
+        <Subscription data={subscription} />
+      )}
       {tab === "Preferences" &&
         (q.data ? (
           <>

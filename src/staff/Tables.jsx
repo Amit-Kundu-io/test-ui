@@ -1,16 +1,9 @@
 import TableSearch from "./TableSearch";
 import ManualOrder from "./ManualOrder";
-import { Prices } from "../components/Prices";
+import BillDialog from "./BillDialog";
 import { nextOrderAction, statusText } from "./orderActions";
 import React, { useState } from "react";
-import {
-  Bell,
-  GlassWater,
-  ReceiptText,
-  Users,
-  Printer,
-  KeyRound,
-} from "lucide-react";
+import { Bell, GlassWater, ReceiptText, Users, KeyRound } from "lucide-react";
 import { feedInterval, feedStaleTime } from "../core/network";
 import { useAction, human, money } from "../api";
 import { paymentForTable } from "./billingModel.js";
@@ -318,11 +311,8 @@ function FloorCard({
   live,
 }) {
   const { run, busy, error } = useAction();
-  const [code, setCode] = useState(null),
-    [billInfo, setBillInfo] = useState(null),
-    [verified, setVerified] = useState(false);
-  const [method, setMethod] = useState("CASH"),
-    [reference, setReference] = useState("");
+  const [code, setCode] = useState(null);
+  const [billing, setBilling] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
   const base = "/staff/tables/" + t.id;
   const activity = requests.filter((r) => r.sessionId === t.sessionId);
@@ -333,7 +323,7 @@ function FloorCard({
   );
   const update = (path, method = "POST", body) =>
     run(async () => {
-      setBillInfo(null);
+      setBilling(false);
       await call(path, method, body);
       await refresh();
     });
@@ -348,27 +338,6 @@ function FloorCard({
   );
   const staffRole = admin ? "RESTAURANT_ADMIN" : "WAITER";
   const canIssue = canBill && unfinished === 0 && !adding;
-  const generate = () =>
-    run(async () => {
-      const path = "/staff/sessions/" + t.sessionId + "/bill";
-      const amount = verified ? billInfo.discountedTotal : billInfo.total;
-      const issued = await call(path + "/checkout", "POST", {
-        online: false,
-        expectedTotal: amount,
-        payment: {
-          amount,
-          method,
-          externalReference: reference.trim() || null,
-          idempotencyKey: "checkout-" + t.sessionId,
-        },
-        verifiedPhone: verified ? billInfo.phone : null,
-      });
-      if (!issued.paid)
-        throw new Error("Bill is unpaid. Check history before retrying.");
-      setBillInfo(null);
-      onBill(issued, t.sessionId);
-      await refresh();
-    });
   return (
     <article className={"table-card " + (pay ? "payment-priority" : "")}>
       <div className="row table-head">
@@ -449,7 +418,7 @@ function FloorCard({
               type="button"
               disabled={busy}
               onClick={() => {
-                setBillInfo(null);
+                setBilling(false);
                 setAdding(true);
               }}
             >
@@ -586,20 +555,9 @@ function FloorCard({
                 <button
                   className={pay ? "" : "light"}
                   disabled={busy || !canIssue}
-                  onClick={() =>
-                    run(async () => {
-                      setVerified(false);
-                      setReference("");
-                      setMethod("CASH");
-                      setBillInfo(
-                        await call(
-                          "/staff/sessions/" + t.sessionId + "/loyalty",
-                        ),
-                      );
-                    })
-                  }
+                  onClick={() => setBilling(true)}
                 >
-                  <ReceiptText size={16} /> Create payment slip
+                  <ReceiptText size={16} /> Generate bill
                 </button>
               )}
               {!billingOnly && (
@@ -655,114 +613,14 @@ function FloorCard({
       {admin && canBill && !adding && !canIssue && (
         <p role="status">Complete food orders before issuing a payment slip.</p>
       )}
-      {admin && billInfo && t.occupied && canIssue && (
-        <div className="billing-panel">
-          <h3>Review payment</h3>
-          <p>All orders must be served or cancelled.</p>
-          <div className="loyalty-preview">
-            <Prices full value={{ ...billInfo, ...billInfo.breakdown }} />
-            <p>
-              Bill total: <b>{money(billInfo.total ?? 0, billInfo.currency)}</b>
-            </p>
-            {billInfo.redeemRequested && billInfo.redeemablePoints > 0 && (
-              <p>
-                Eligible discount:{" "}
-                <b>{money(billInfo.redeemablePoints, billInfo.currency)}</b>
-              </p>
-            )}
-            <p>
-              Amount due:{" "}
-              <b>
-                {money(
-                  verified ? billInfo.discountedTotal : billInfo.total,
-                  billInfo.currency,
-                )}
-              </b>
-            </p>
-            {billInfo.phone && (
-              <p>
-                Points earned after full payment:{" "}
-                <b>
-                  {verified
-                    ? billInfo.earnedWithDiscount
-                    : billInfo.earnedWithoutDiscount}
-                </b>
-              </p>
-            )}
-            <small>
-              Final amounts are recalculated when the bill is issued.
-            </small>
-          </div>
-          {billInfo.phone && (
-            <>
-              <p>
-                {billInfo.name} · {billInfo.phone}
-                <br />
-                Available points: {billInfo.points}
-              </p>
-              {billInfo.redeemRequested && billInfo.redeemablePoints > 0 && (
-                <label className="check-row">
-                  <input
-                    type="checkbox"
-                    checked={verified}
-                    onChange={(e) => {
-                      setVerified(e.target.checked);
-                    }}
-                  />
-                  I verified the customer's identity and approved the requested
-                  points discount.
-                </label>
-              )}
-            </>
-          )}
-          <label>
-            Payment method
-            <select
-              value={method}
-              onChange={(e) => {
-                setMethod(e.target.value);
-                setReference("");
-              }}
-            >
-              <option value="CASH">Cash received</option>
-              <option value="UPI">UPI received</option>
-              <option value="CARD">Card received</option>
-            </select>
-          </label>
-          {["UPI", "CARD"].includes(method) && (
-            <label>
-              Payment reference
-              <input
-                maxLength={80}
-                value={reference}
-                onChange={(e) => {
-                  setReference(e.target.value);
-                }}
-              />
-            </label>
-          )}
-          <p>
-            Only generate after collecting{" "}
-            {money(
-              verified ? billInfo.discountedTotal : billInfo.total,
-              billInfo.currency,
-            )}
-            . This saves a paid receipt and frees the table.
-          </p>
-          <div className="row">
-            <button
-              disabled={
-                busy || (["UPI", "CARD"].includes(method) && !reference.trim())
-              }
-              onClick={generate}
-            >
-              <Printer size={17} /> Generate bill &amp; mark paid
-            </button>
-            <button className="light" onClick={() => setBillInfo(null)}>
-              Cancel
-            </button>
-          </div>
-        </div>
+      {admin && billing && canIssue && (
+        <BillDialog
+          t={t}
+          call={call}
+          refresh={refresh}
+          onBill={onBill}
+          close={() => setBilling(false)}
+        />
       )}
       <p role="alert">{error}</p>
     </article>

@@ -27,6 +27,8 @@ export function usePaymentScreen(vm) {
   };
   return {
     stage,
+    loyaltyBalance: session.feed.data?.loyaltyBalance,
+    reviewLinks: session.feed.data?.reviewLinks,
     checkout,
     menu,
     orders: orderPage.items,

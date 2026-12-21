@@ -4,10 +4,12 @@ export function useCheckout(menu, session, alreadyRequested) {
   const [join, setJoin] = useState(false);
   const [form, setForm] = useState({ name: "", phone: "", redeem: false });
   const [sent, setSent] = useState(false);
+  const reuse = Boolean(session.feed.data?.orderContactAvailable);
   const { phoneValid, joining, valid, body } = checkoutDetails(
     menu.loyaltyEnabled,
     join,
     form,
+    reuse,
   );
   const requested = Boolean(alreadyRequested || sent);
   const data = session.feed.data;
@@ -33,6 +35,7 @@ export function useCheckout(menu, session, alreadyRequested) {
       return session.send("checkout", body, () => setSent(true));
   }
   return {
+    reuse,
     join,
     setJoin,
     form,

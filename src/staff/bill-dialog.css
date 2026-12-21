@@ -1,0 +1,60 @@
+dialog.bill-review {
+  width: min(540px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  padding: 0 18px 18px;
+  color: #182d2b;
+  background: white;
+  box-shadow: 0 24px 70px #09212442;
+}
+.bill-review::backdrop {
+  background: rgb(7 28 33 / 0.56);
+}
+.bill-review header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: white;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.bill-review h2 {
+  font-size: 1.18rem;
+  margin: 0;
+}
+.bill-review fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.bill-review .billing-panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.bill-review .row {
+  flex-wrap: wrap;
+}
+.bill-review button {
+  min-height: 44px;
+}
+.bill-review [role="alert"] {
+  color: #a21924;
+}
+.bill-review input:not([type="checkbox"]),
+.bill-review select {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+body:has(.bill-review[open]) {
+  overflow: hidden;
+}

@@ -1,4 +1,11 @@
-export function checkoutDetails(enabled, join, form) {
+export function checkoutDetails(enabled, join, form, reuse = false) {
+  if (enabled && join && reuse)
+    return {
+      phoneValid: true,
+      joining: true,
+      valid: true,
+      body: { useOrderContact: true, redeem: Boolean(form.redeem) },
+    };
   const phone = form.phone.replace(/[ ()-]/g, "");
   const phoneValid = /^(?:[6-9][0-9]{9}|\+[1-9][0-9]{7,14})$/.test(phone);
   const name = form.name.trim();

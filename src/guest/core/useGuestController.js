@@ -141,6 +141,13 @@ export function useGuestController(qr) {
   const count = lines.reduce((n, x) => n + cart[x.id], 0);
   const total = cartSubtotal(lines, cart);
   const bill = session.feed.data?.bill;
+  // Open a newly settled receipt once. The guest can still navigate afterwards.
+  useEffect(() => {
+    if (bill?.paid) {
+      setTab("payment");
+      window.scrollTo({top:0});
+    }
+  }, [bill?.paid, bill?.billNumber]);
   const requests = session.feed.data?.requests || [];
   const blocked =
     session.pending ||
