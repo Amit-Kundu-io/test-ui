@@ -25,7 +25,6 @@ export default function Bistro({ vm }) {
               <RestaurantImage
                 path={menu.logoUrl}
                 name={menu.restaurantName}
-                fallback={<Icon name="brand" size={25} />}
               />
             </div>
             <div>

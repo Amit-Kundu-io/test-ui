@@ -250,3 +250,75 @@ body:has(dialog.k-sheet[open]) { overflow: hidden; }
   .kesar-app .k-hero-copy { max-width: 44%; }
   .kesar-app .k-rail button { min-width: 100px; } .kesar-app .k-thumb { width: 72px; height: 72px; }
 }
+
+/* ---- compact scale ---- */
+.kesar-app { --k-nav-h: 60px; }
+.kesar-app .k-head { padding: 10px 16px 4px; }
+.kesar-app .k-brand h1 { font-size: 1.5rem; }
+.kesar-app .k-brand p { margin-top: 3px; font-size: .82rem; }
+.kesar-app .k-brand .restaurant-logo-image { width: 38px; height: 38px; }
+.kesar-app .k-logo svg { width: 36px; height: 36px; }
+.kesar-app .k-call { min-height: 42px; padding: 0 16px; font-size: .92rem; box-shadow: none; }
+.kesar-app .k-main { padding: 2px 16px 24px; }
+.kesar-app .k-home, .kesar-app .k-page { gap: 12px; }
+.kesar-app .k-searchbar { padding: 6px 16px; }
+.kesar-app .k-search, .kesar-app .k-filter { min-height: 44px; }
+.kesar-app .k-search { border-radius: 12px 0 0 12px; }
+.kesar-app .k-filter { border-radius: 0 12px 12px 0; min-width: 48px; }
+.kesar-app .k-search input { min-height: 40px; font-size: 1rem; }
+.kesar-app .k-hero { min-height: 168px; border-radius: 16px; }
+.kesar-app .k-hero-copy { padding: 16px 18px; gap: 8px; }
+.kesar-app .k-eyebrow { font-size: .66rem; }
+.kesar-app .k-eyebrow::after { margin-top: 7px; width: 30px; height: 2px; }
+.kesar-app .k-hero h2 { font-size: clamp(1.35rem, 5.6vw, 1.8rem); }
+.kesar-app .k-hero-buy b { font-size: 1.2rem; }
+.kesar-app .k-add.round { width: 38px; min-height: 38px; }
+.kesar-app .k-rail button { min-width: 72px; padding: 2px 8px 10px; gap: 4px; }
+.kesar-app .k-rail button + button::before { top: 10px; height: 40px; }
+.kesar-app .k-thumb { width: 50px; height: 50px; }
+.kesar-app .k-cat-name { font-size: .86rem; }
+.kesar-app .k-toolbar h2 { font-size: 1.15rem; }
+.kesar-app .k-switch { min-height: 36px; font-size: .9rem; gap: 8px; }
+.kesar-app .k-switch i { width: 42px; height: 24px; }
+.kesar-app .k-switch i::after { width: 18px; height: 18px; }
+.kesar-app .k-switch input:checked + i::after { transform: translateX(18px); }
+.kesar-app .k-group { gap: 8px; }
+.kesar-app .k-group > h3 { font-size: 1rem; padding-top: 2px; }
+.kesar-app .k-grid { gap: 10px; }
+.kesar-app .k-card { border-radius: 12px; }
+.kesar-app .k-card-body { padding: 8px 10px 10px; gap: 4px; }
+.kesar-app .k-card h4 { font-size: .94rem; }
+.kesar-app .k-card p { font-size: .78rem; }
+.kesar-app .k-card-foot b { font-size: 1.05rem; }
+.kesar-app .k-diet { width: 15px; height: 15px; }
+.kesar-app .k-add { min-height: 34px; padding: 0 11px; font-size: .86rem; border-radius: 8px; }
+.kesar-app .k-step { border-radius: 8px; }
+.kesar-app .k-step button { min-height: 34px; min-width: 34px; }
+.kesar-app .k-cartbar { min-height: 50px; border-radius: 12px; font-size: .96rem; box-shadow: 0 8px 20px -10px rgba(40, 6, 28, .6); }
+.kesar-app .k-nav button { min-height: 50px; padding: 4px 4px 8px; gap: 2px; }
+.kesar-app .k-nav span { font-size: .74rem; }
+.kesar-app .k-page-head h1 { font-size: 1.35rem; }
+.kesar-app .k-back, .kesar-app .k-head-icon { width: 40px; height: 40px; min-height: 40px; }
+.kesar-app .k-lines li { grid-template-columns: 64px 1fr auto; padding: 8px; border-radius: 12px; gap: 10px; }
+.kesar-app .k-photo.sm { width: 64px; height: 64px; }
+.kesar-app .k-line-main h3 { font-size: .96rem; }
+.kesar-app .k-lines li > b { font-size: 1rem; }
+.kesar-app .k-checkout strong { font-size: 1.25rem; }
+.kesar-app .k-checkout button { min-height: 46px; border-radius: 12px; font-size: 1rem; }
+.kesar-app .k-card-plain, .kesar-app .k-order, .kesar-app .k-estimate { padding: 12px 14px; border-radius: 12px; }
+.kesar-app .k-estimate strong { font-size: 1.5rem; }
+.kesar-app .cd-code { font-size: 1.6rem; padding: 10px; }
+.kesar-app .k-empty { padding: 24px 12px; }
+.kesar-app .k-empty h3 { font-size: 1.15rem; }
+.kesar-app .k-sheet-head h2, .k-sheet-head h2 { font-size: 1.2rem; }
+@media (min-width: 700px) {
+  .kesar-app .k-hero { min-height: 200px; }
+  .kesar-app .k-hero-copy { padding: 24px 28px; }
+  .kesar-app .k-hero h2 { font-size: 2rem; }
+}
+@media (min-width: 900px) {
+  .kesar-app .k-head { min-height: 64px; }
+  .kesar-app .k-nav { height: 64px; }
+  .kesar-app .k-nav button { min-height: 64px; }
+}
+@media (min-width: 1180px) { .kesar-app .k-hero { min-height: 230px; } .kesar-app .k-thumb { width: 56px; height: 56px; } }

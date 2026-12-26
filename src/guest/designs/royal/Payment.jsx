@@ -33,7 +33,6 @@ export default function Payment({ vm }) {
     return (
       <div className="royal-folio cd-receipt">
         <div className="royal-folio-head">
-          <Icon name="brand" size={42} />
           <h2>Dining receipt</h2>
         </div>
         <section className="royal-document cd-stack">

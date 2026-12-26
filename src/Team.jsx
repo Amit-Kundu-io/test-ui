@@ -2,7 +2,7 @@ import BrandSplash from "./components/BrandSplash";
 import { useLayoutEffect } from "react";
 import { reusable, refreshDelay } from "./sessionTiming";
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Utensils, ArrowRight, ScanLine, LogOut } from "lucide-react";
+import { ArrowRight, ScanLine, LogOut } from "lucide-react";
 import { api, cache, useAction, id } from "./api";
 import { browserDeviceStore, deviceTransport } from "./deviceSession";
 import { createStaffSession } from "./staffSession";
@@ -21,7 +21,14 @@ function Login({ onLogin, notice }) {
     <main className="login">
       <section className="cover">
         <div className="mark">
-          <Utensils /> Restova
+          <img
+            className="product-logo"
+            src="/images/logo.png"
+            width="42"
+            height="42"
+            alt=""
+          />{" "}
+          Beloxresto
         </div>
         <h1>
           Good food.
@@ -53,7 +60,7 @@ function Login({ onLogin, notice }) {
           });
         }}
       >
-        <small>RESTOVA / TEAM</small>
+        <small>BELOXRESTO / TEAM</small>
         <h2>Sign in</h2>
         <p>For restaurant staff, managers and kitchen teams</p>
         <label>
@@ -221,8 +228,14 @@ export default function Team() {
       <div className="sx">
         <header className="sx-top">
           <div className="mark">
-            <Utensils />
-            Restova
+            <img
+              className="product-logo"
+              src="/images/logo.png"
+              width="42"
+              height="42"
+              alt=""
+            />
+            Beloxresto
           </div>
           <span className="grow">{user.email}</span>
           <button className="light" onClick={() => session.current?.end()}>

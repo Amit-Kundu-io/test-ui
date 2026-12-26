@@ -16,9 +16,7 @@ export default function Home({ vm }) {
   return (
     <div className="royal-folio">
       <div className="royal-folio-head">
-        <Icon name="menu" size={32} />
-        <h2>The dining menu</h2>
-        <p>Choose a course and make your selection.</p>
+        <h2>Menu</h2>
       </div>
       <div className="royal-filters">
         <Search model={m} Icon={Icon} />

@@ -47,7 +47,6 @@ export default function Kesar({ vm }) {
           <RestaurantImage
             path={menu.logoUrl}
             name={menu.restaurantName}
-            fallback={<div className="k-logo"><Icon name="brand" size={44} strokeWidth={1.4} /></div>}
           />
           <div>
             <h1>{menu.restaurantName}</h1>

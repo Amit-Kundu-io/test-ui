@@ -379,3 +379,31 @@
   .royal-app .royal-main { padding-bottom: 96px; }
   .royal-app .royal-service { margin: 0; }
 }
+
+/* ---- compact scale ---- */
+.royal-app .royal-masthead { padding: 14px 5%; }
+.royal-app .royal-masthead h1 { font-size: clamp(1.2rem, 2.4vw, 1.6rem); }
+.royal-app .royal-layout { padding: 20px; gap: 20px; }
+.royal-app .royal-sidebar { gap: 16px; }
+.royal-app .royal-selection strong { font-size: 1.15rem; }
+.royal-app .royal-folio { padding: clamp(14px, 2.5vw, 24px); gap: 14px; }
+.royal-app .royal-folio-head { margin: 0; }
+.royal-app .royal-folio-head h2 { font-size: 1.35rem; margin: 0; }
+.royal-app .royal-course h3 { font-size: 1.15rem; }
+.royal-app .royal-course-items { padding: 10px 0; }
+.royal-app .royal-cart-grid, .royal-app .royal-checkout { gap: 16px; }
+.royal-app .royal-estimate strong { font-size: 1.35rem; }
+.royal-app .royal-dish h4 { font-size: 1rem; }
+@media (max-width: 650px) {
+  .royal-app .royal-layout { padding: 10px 10px 28px; gap: 12px; }
+  .royal-app .royal-folio-head h2 { font-size: 1.2rem; }
+}
+.royal-app .royal-nav button { min-height: 44px; padding: 6px 8px; gap: 2px; }
+.royal-app .royal-filters { gap: 10px; }
+.royal-app .royal-filters label { font-size: .75rem; gap: 4px; }
+.royal-app .royal-service button { min-height: 38px; padding: 0 14px; }
+@media (max-width: 650px) {
+  .royal-app .royal-filters { grid-template-columns: minmax(0, 1fr) 80px 132px; align-items: end; }
+  .royal-app .royal-filters .cd-search { grid-column: 1 / -1; }
+}
+@media (min-width: 651px) { .royal-app .royal-dish .dish-photo { height: 130px; } }

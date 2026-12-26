@@ -62,7 +62,6 @@ export default function ThemeShell({
       >
         <header className="guest-header">
           <div className="mark grow">
-            <ThemeIcon name="brand" size={28} />
             <RestaurantImage path={menu.logoUrl} name={menu.restaurantName} />
             <span>{menu.restaurantName}</span>
           </div>
@@ -77,10 +76,7 @@ export default function ThemeShell({
           >
             <div className="hero-title">
               {tab === "home" ? (
-                <>
-                  <h1>{menu.restaurantName}</h1>
-                  <p>Order from your table.</p>
-                </>
+                <h1 className="sr-only">{menu.restaurantName} menu</h1>
               ) : (
                 <h1>
                   {tab === "cart"

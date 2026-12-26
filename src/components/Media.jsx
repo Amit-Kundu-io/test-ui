@@ -1,23 +1,12 @@
 import React, { useState, useRef } from "react";
-import { ImagePlus, ImageOff, ConciergeBell } from "lucide-react";
+import { ImagePlus, ImageOff } from "lucide-react";
 import { mediaUrl, useAction } from "../api";
 import "./media.css";
+import { BrandLogo } from "./BrandLogo";
 
-export function RestaurantImage({ path, name, fallback }) {
-  const [failed, setFailed] = useState("");
-  const url = mediaUrl(path);
-  if (!url || failed === url)
-    return fallback || <ConciergeBell size={36} aria-label="Restaurant" />;
+export function RestaurantImage({ path, name }) {
   return (
-    <img
-      className="restaurant-logo-image"
-      src={url}
-      alt={name || "Restaurant logo"}
-      width="48"
-      height="48"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(url)}
-    />
+    <BrandLogo path={path} name={name} className="restaurant-logo-image" />
   );
 }
 export function DishPhoto({ item }) {

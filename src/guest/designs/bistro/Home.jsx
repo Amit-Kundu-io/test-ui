@@ -19,8 +19,7 @@ export default function Home({ vm }) {
     <>
       <div className="bistro-heading">
         <div>
-          <h1>Discover our menu</h1>
-          <p>Choose your dishes, order from your table.</p>
+          <h1>Menu</h1>
         </div>
         <span className="bistro-dish-count">{m.total} dishes</span>
       </div>

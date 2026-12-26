@@ -82,6 +82,41 @@ function TableForm({ table, call, refresh }) {
     </form>
   );
 }
+function DeleteTable({ table, call, refresh }) {
+  const [confirming, setConfirming] = useState(false);
+  const { run, busy, error } = useAction();
+  if (table.occupied || table.reserved) {
+    return <small>{table.occupied ? "Close the session" : "Release the reservation"} before deleting.</small>;
+  }
+  if (!confirming) {
+    return (
+      <button type="button" className="light" style={{ color: "#b42318" }}
+        onClick={() => setConfirming(true)}>
+        Delete table
+      </button>
+    );
+  }
+  return (
+    <div role="group" aria-label="Confirm table deletion"
+      style={{ padding: 14, background: "#fff5f4", color: "#77231d", borderRadius: 12 }}>
+      <strong>Delete {table.name}?</strong>
+      <p>Its QR code will stop working. Past orders and bills will stay in your records.</p>
+      {error && <p role="alert">{error}</p>}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <button type="button" className="light" disabled={busy}
+          onClick={() => setConfirming(false)}>Cancel</button>
+        <button type="button" disabled={busy} style={{ background: "#b42318", color: "white" }}
+          onClick={() => run(async () => {
+            await call("/staff/tables/" + table.id, "DELETE");
+            await refresh();
+          })}>
+          {busy ? "Deleting…" : "Confirm delete"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export function TableEditor({ tenant, call, refresh: refreshActivity, live }) {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
@@ -181,6 +216,7 @@ export function TableEditor({ tenant, call, refresh: refreshActivity, live }) {
                   Open customer menu ↗
                 </a>
               )}
+              <DeleteTable table={t} call={call} refresh={refresh} />
             </article>
           ))}
         </div>

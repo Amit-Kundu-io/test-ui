@@ -507,3 +507,29 @@
 @media (max-width: 360px) {
   .bistro-app .bistro-dish .dish-photo { width: 64px; height: 64px; }
 }
+
+/* ---- compact scale ---- */
+.bistro-app .bistro-header-inner { padding: 10px clamp(14px, 3vw, 32px); gap: 16px; }
+.bistro-app .bistro-identity strong { font-size: 1.05rem; }
+.bistro-app .bistro-main { padding: 18px clamp(14px, 3vw, 32px) 100px; }
+.bistro-app .bistro-heading { margin-bottom: 10px; }
+.bistro-app .bistro-heading h1, .bistro-app .bistro-receipt h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.bistro-app .bistro-menu-layout { gap: 16px; }
+.bistro-app .bistro-menu-list { gap: 14px; }
+.bistro-app .bistro-group { padding: 0 16px; border-radius: 12px; }
+.bistro-app .bistro-group h2 { font-size: 1.1rem; margin: 14px 0 6px; }
+.bistro-app .bistro-order-card, .bistro-app .bistro-panel { padding: 16px; border-radius: 12px; }
+.bistro-app .bistro-order-card h2, .bistro-app .bistro-panel h2 { font-size: 1.05rem; }
+.bistro-app .bistro-total strong { font-size: 1.1rem; }
+.bistro-app .bistro-checkout-layout { gap: 16px; }
+.bistro-app .bistro-dish-copy h3 { font-size: .98rem; }
+.bistro-app .bistro-dish-copy p { font-size: .84rem; }
+@media (max-width: 700px) {
+  .bistro-app .bistro-main { padding: 12px 12px 96px; }
+  .bistro-app .bistro-heading h1 { font-size: 1.3rem; }
+  .bistro-app .bistro-group { padding: 0 12px; }
+  .bistro-app .bistro-group h2 { font-size: 1.02rem; }
+}
+.bistro-app .bistro-filters { margin-bottom: 12px; gap: 10px; }
+.bistro-app .bistro-nav button { padding: 0 12px; }
+.bistro-app .bistro-categories button { min-height: 36px; padding: 0 12px; }

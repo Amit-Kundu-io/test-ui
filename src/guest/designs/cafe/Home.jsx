@@ -15,19 +15,6 @@ export default function Home({ vm }) {
   const m = useMenuScreen(vm.menu);
   return (
     <>
-      <section className="cafe-welcome">
-        <div>
-          <h1>
-            Make yourself
-            <br />
-            at home.
-          </h1>
-          <p>Find something you love, then order right from your table.</p>
-        </div>
-        <div className="cafe-welcome-mark" aria-hidden="true">
-          <Icon name="brand" size={86} />
-        </div>
-      </section>
       <div className="cafe-filters">
         <Search model={m} Icon={Icon} />
         <DietFilter model={m} />
@@ -48,7 +35,7 @@ export default function Home({ vm }) {
         ))}
       </div>
       <div className="cafe-list-title">
-        <h2>From the menu</h2>
+        <h1>Menu</h1>
         <small>{m.total} dishes</small>
       </div>
       {m.items.length === 0 ? (

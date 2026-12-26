@@ -33,7 +33,10 @@ export default function Guest({ qr }) {
   const { logoUrl, restaurantName } = vm.menu || {};
   const loaded = Boolean(vm.menu);
   React.useEffect(() => {
-    if (loaded) saveBrand(qr, { logoUrl, restaurantName });
+    if (loaded) {
+      document.title = restaurantName?.trim() || "Beloxresto";
+      saveBrand(qr, { logoUrl, restaurantName });
+    }
   }, [qr, loaded, logoUrl, restaurantName]);
   if (!vm.menu && !vm.query.error) return <BrandSplash qr={qr} />;
   if (!vm.menu)

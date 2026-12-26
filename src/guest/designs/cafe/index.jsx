@@ -18,7 +18,6 @@ export default function Cafe({ vm }) {
           <RestaurantImage
             path={menu.logoUrl}
             name={menu.restaurantName}
-            fallback={<Icon name="brand" size={40} />}
           />
           <div>
             <strong>{menu.restaurantName}</strong>

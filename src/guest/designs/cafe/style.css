@@ -333,3 +333,34 @@
   .cafe-app .cafe-dish .cd-quantity { grid-area: qty; justify-self: end; align-self: end; }
   .cafe-app .cafe-dish p { margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* ---- compact scale: smaller type, tighter space, no banner ---- */
+.cafe-app .cafe-header { padding: 10px max(16px, calc((100% - 1000px) / 2)); }
+.cafe-app .cafe-brand strong { font-size: 1.05rem; }
+.cafe-app .cafe-main { padding: 14px 16px 110px; }
+.cafe-app .cafe-filters { margin-top: 0; }
+.cafe-app .cafe-list-title { margin: 6px 0 10px; }
+.cafe-app .cafe-list-title h1 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.cafe-app .cafe-nav button, .cafe-app .cafe-tabs button { min-height: 38px; padding: 0 14px; font-size: .9rem; }
+.cafe-app .cafe-categories button { min-height: 36px; padding: 0 14px; font-size: .88rem; }
+.cafe-app .cafe-dish h3 { font-size: 1rem; margin: 2px 0; }
+.cafe-app .cafe-dish p { font-size: .86rem; line-height: 1.4; }
+.cafe-app .cafe-dishes { gap: 10px; }
+.cafe-app article.cafe-dish { padding: 12px; border-radius: 14px; }
+.cafe-app .cafe-dish .dish-photo { border-radius: 12px; }
+.cafe-app .cafe-basket-lines, .cafe-app .cafe-panel { padding: 14px; border-radius: 14px; }
+.cafe-app .cafe-basket-total strong, .cafe-app .cafe-bill-summary strong { font-size: 1.15rem; }
+.cafe-app .cafe-bill-summary { padding: 14px; }
+.cafe-app .cafe-submit { min-height: 46px; }
+.cafe-app .cafe-float { padding-top: 8px; }
+.cafe-app h1, .cafe-app h2 { letter-spacing: -.01em; }
+.cafe-app .cafe-tabs { margin-bottom: 10px; }
+.cafe-app .cafe-tabs button { padding: 0 14px; }
+.cafe-app .cafe-filters { margin: 0; gap: 8px; }
+.cafe-app .cafe-categories { margin: 10px 0 12px; padding: 2px 0 4px; }
+@media (max-width: 650px) { .cafe-app .cafe-categories { margin: 10px -16px 12px; } }
+@media (max-width: 650px) { .cafe-app .cafe-categories { padding-inline: 16px; } }
+@media (min-width: 651px) {
+  .cafe-app .cafe-dishes { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .cafe-app .cafe-dish .dish-photo { aspect-ratio: 3 / 2; max-height: 170px; }
+}

@@ -1271,3 +1271,10 @@ input[type="checkbox"] {
 .guest-points > strong {font-size:1.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
 .points-help {font-size:.9rem;line-height:1.5}
 @media print {.guest-points,.points-help {display:none!important}}
+.product-logo, img[data-default-logo] {
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+  padding: 5px;
+  flex-shrink: 0;
+}

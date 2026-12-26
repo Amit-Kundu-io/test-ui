@@ -16,8 +16,7 @@ export default function Home({ vm }) {
   return (
     <>
       <div className="street-title">
-        <h1>What's cooking?</h1>
-        <Icon name="home" size={48} />
+        <h1>Menu</h1>
       </div>
       <div className="street-filter">
         <Search model={m} Icon={Icon} />

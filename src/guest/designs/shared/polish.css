@@ -70,3 +70,34 @@
   .customer-app .dish-info h3 { margin: 3px 0 2px; font-size: 1.05rem; }
   .customer-app .dish-info p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; }
 }
+
+/* ===== Compact scale shared by every theme ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:is(.custom-design, .customer-app) :is(.cd-add, .cd-quantity button) { min-height: 38px; }
+:is(.custom-design, .customer-app) .cd-add { padding-inline: 14px; font-size: .9rem; }
+:is(.custom-design, .customer-app) .cd-tag { font-size: .72rem; }
+:is(.custom-design, .customer-app) :is(.checkout-card, .receipt) { padding: clamp(14px, 3vw, 20px); gap: 10px; border-radius: 14px; box-shadow: none; }
+:is(.custom-design, .customer-app) .total-row h3 { font-size: 1.25rem; }
+:is(.custom-design, .customer-app) :is(input, select) { min-height: 42px; }
+:is(.custom-design, .customer-app) :is([class*="-tabs"], [class*="-nav"]) button { min-height: 36px; }
+:is(.custom-design, .customer-app) :is([class*="categories"], [class*="category"]):not(.k-rail) button { min-height: 34px; padding-block: 0; padding-inline: 13px; font-size: .86rem; }
+
+/* Global style.css still has an old .menu-grid rule that split the legacy menu into 3 narrow columns. */
+.customer-app .theme-menu.menu-grid { display: block; grid-template-columns: none; gap: 0; }
+/* Home hero: the header already shows the brand, so keep only the service buttons. */
+.customer-app .guest-hero:not(.guest-hero-compact) { background: none; border: 0; box-shadow: none; padding: 0 0 4px; min-height: 0; justify-content: flex-end; color: var(--ink, inherit); }
+.customer-app .guest-hero:not(.guest-hero-compact)::before,
+.customer-app .guest-hero:not(.guest-hero-compact)::after { display: none; }
+.customer-app .guest-hero:not(.guest-hero-compact) .hero-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (min-width: 651px) {
+  /* list-style legacy layouts: photo | text | price + button on one clean row */
+  .customer-app :is(.menu-grouped, .menu-list, .menu-columns) .themed-dish:has(.dish-photo) { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  .customer-app :is(.menu-grouped, .menu-list, .menu-columns) .themed-dish .dish-photo { width: 72px; height: 72px; aspect-ratio: auto; }
+  .customer-app :is(.menu-grouped, .menu-list, .menu-columns) .dish-actions { flex-direction: row; align-items: center; justify-content: flex-end; }
+  .customer-app :is(.menu-grouped, .menu-list, .menu-columns) .themed-dish { padding-block: 10px; }
+  /* featured card keeps its emphasis without a 400px photo */
+  .customer-app .menu-feature .themed-dish:first-child .dish-photo { height: 220px; aspect-ratio: auto; }
+}
+.customer-app .guest-hero:not(.guest-hero-compact) { outline: 0; flex-direction: row; align-items: center; background-image: none; }
+.customer-app .guest-hero:not(.guest-hero-compact) .guest-service { justify-content: flex-end; }

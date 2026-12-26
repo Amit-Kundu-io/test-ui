@@ -965,3 +965,27 @@
     padding: 0 !important;
   }
 }
+
+/* ---- compact scale (legacy presets) ---- */
+.customer-app .guest-header { min-height: 56px; }
+.customer-app .mark { font-size: 1.05rem; }
+.customer-app .guest-main { padding-top: 12px; }
+.customer-app h1 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); }
+.customer-app h2 { font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
+.customer-app .guest-hero { padding: 14px 16px; min-height: 0; gap: 12px; }
+.customer-app .guest-hero.guest-hero-compact, .customer-app .guest-hero-compact { padding: 12px 16px; }
+.customer-app .guest-hero-compact h1, .customer-app.hero-compact .guest-hero h1, .customer-app.hero-framed .guest-hero h1 { font-size: 1.3rem; }
+.customer-app.hero-framed .guest-hero { padding: 16px; }
+.customer-app .themed-dish { min-height: 0; padding: 14px; }
+.customer-app .menu-masonry .themed-dish { padding: 16px; min-height: 0; }
+.customer-app .dish-info h3 { font-size: 1rem; }
+.customer-app .theme-group > h3 { font-size: 1.15rem; }
+.customer-app .menu-columns .theme-groups { gap: 16px; }
+.customer-app .customer-nav { min-height: 60px; }
+.customer-app.nav-top .customer-nav { min-height: 48px; }
+.customer-app .empty { padding: 18px; }
+@media (max-width: 650px) {
+  .customer-app .guest-header { min-height: 52px; }
+  .customer-app .guest-hero h1 { font-size: 1.3rem; }
+  .customer-app .guest-hero { padding: 12px; }
+}

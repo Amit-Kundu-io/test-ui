@@ -17,7 +17,6 @@ export default function Street({ vm }) {
           <RestaurantImage
             path={menu.logoUrl}
             name={menu.restaurantName}
-            fallback={<Icon name="brand" size={40} />}
           />
           <div>
             <strong>{menu.restaurantName}</strong>
@@ -36,7 +35,7 @@ export default function Street({ vm }) {
         <div className="street-topline cd-screen-top">
           <p>
             {tab === "home"
-              ? "Order at your table"
+              ? ""
               : tab === "cart"
                 ? "Review your order"
                 : "Check your order & pay"}

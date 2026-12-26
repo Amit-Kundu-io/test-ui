@@ -17,7 +17,6 @@ export default function Royal({ vm }) {
         <RestaurantImage
           path={menu.logoUrl}
           name={menu.restaurantName}
-          fallback={<Icon name="brand" size={48} />}
         />
         <div>
           <h1>{menu.restaurantName}</h1>
