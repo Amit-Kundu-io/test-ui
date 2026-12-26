@@ -105,11 +105,11 @@ test("actual queue markup hides empty tables, shows eligible bill actions, and l
     const render = (p) => renderToStaticMarkup(React.createElement(Tables, p));
     const result = render(props);
     assert.match(result, /Requested table/);
-    assert.match(result, /Create payment slip/);
+    assert.match(result, /Generate bill/);
     assert.doesNotMatch(result, /Empty table|Open table|Reissue code/);
     assert.doesNotMatch(
       render({ ...props, orders: [] }),
-      /Create payment slip|Requested table/,
+      /Generate bill|Requested table/,
     );
     const loading = renderToStaticMarkup(
       React.createElement(Loading, { label: "Loading dishes…" }),

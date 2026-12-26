@@ -1,1 +1,6 @@
-Use your existing .env and run npm ci then npm run build. Deploy dist. No API changes. Staff use the existing Restova utensils mark. Replace the icon in src/components/BrandSplash.jsx and src/Team.jsx if you have a separate logo. Set restaurant logos in Settings > Preferences. Repeat scans of the same QR in this browser reuse the public logo URL for up to 7 days. A default icon appears when no logo is available. No minimum wait is imposed.
+# Beloxresto
+
+The staff login, staff header and default browser icon use public/images/logo.png.
+Guest menus use the restaurant name and one logo. Set the logo in Settings > Preferences. If the image is missing or fails to load, the menu uses the Beloxresto logo. The browser title and icon follow the restaurant when its menu loads. The loading screen can reuse branding cached for the same QR for up to seven days.
+
+Run npm ci and npm run build in ui, or deploy the included dist folder. The production API is configured in .env.production. Keep the HTTPS and WSS origins in public/_headers in sync if the API host changes.
